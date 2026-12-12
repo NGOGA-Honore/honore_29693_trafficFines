@@ -37,7 +37,7 @@ ALTER SYSTEM REGISTER;
 SELECT DBMS_XDB_CONFIG.GETHTTPSPORT AS https_port FROM dual;
 
 -- Then, in a browser:  https://localhost:5593/em
---   User name : honore_admin     Password : honore     Container name : leave empty
+--   User name : honore_admin     Password : <your_password>     Container name : leave empty
 -- The browser warns about the certificate: choose to continue.
 --
 -- If the page does not open, check the XDB dispatcher (it should mention XDB):

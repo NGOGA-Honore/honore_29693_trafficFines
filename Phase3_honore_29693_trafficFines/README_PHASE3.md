@@ -8,7 +8,7 @@
 | File | Task | Run as |
 |---|---|---|
 | `database/setup/01_create_pdb.sql` | 1. Create the PDB, open it, save its state | SYS AS SYSDBA, in the CDB |
-| `database/setup/02_create_user.sql` | 2. Create `honore_admin` (password `honore`), grant DBA inside the PDB | SYS AS SYSDBA |
+| `database/setup/02_create_user.sql` | 2. Create `honore_admin` (password `<your_password>`), grant DBA inside the PDB | SYS AS SYSDBA |
 | `database/setup/03_tablespaces.sql` | 3. Tablespaces `traffic_data`, `traffic_idx`, `traffic_temp`; defaults and quotas of the admin user | SYS AS SYSDBA |
 | `database/setup/04_archive_log.sql` | 4. Show the archive log mode, the CDB-vs-PDB explanation, the local-only steps to enable ARCHIVELOG | SYS AS SYSDBA |
 | `database/setup/05_verify.sql` | 6. Verification queries, spooled to `05_verify_output.txt` | connects as `honore_admin` |
@@ -23,7 +23,7 @@
 | Item | Value |
 |---|---|
 | PDB | `wed_29693_honore_traffic_db` (27 characters) |
-| Admin user | `honore_admin`, password `honore` (lab-only convention) |
+| Admin user | `honore_admin`, password `<your_password>` (typed at run time, not stored in GitHub) |
 | Tablespaces | `traffic_data` 100M, `traffic_idx` 50M, `traffic_temp` 50M |
 | EM Express | https://localhost:5593/em (last two digits of 29693 are 93) |
 

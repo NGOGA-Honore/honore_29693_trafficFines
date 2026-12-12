@@ -36,7 +36,7 @@ Notes for 04: it only **shows** the archive log mode. Do not run the enable step
 
 1. Click **+** again and fill in:
    - **Name:** `pdb_honore_admin`
-   - **Username:** `honore_admin`   **Password:** `honore`
+   - **Username:** `honore_admin`   **Password:** `<your_password>`
    - **Role:** default
    - **Hostname:** `localhost`  **Port:** `1521`
    - **Service name:** your PDB name, `wed_29693_honore_traffic_db`
@@ -60,7 +60,7 @@ Notes for 04: it only **shows** the archive log mode. Do not run the enable step
 **If EM Express is available (12c to 19c, and Oracle XE 21c):**
 1. Make sure script `06_em_express.sql` ran without errors.
 2. Open https://localhost:5593/em in a browser. Accept the certificate warning.
-3. Log in with `honore_admin` / `honore`, leaving the container name empty.
+3. Log in with `honore_admin` / `<your_password>`, leaving the container name empty.
 4. Screenshot the home page and the **Storage > Tablespaces** page.
 
 **If EM Express does not open on your version:** use the DBA panel.

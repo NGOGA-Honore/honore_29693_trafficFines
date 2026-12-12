@@ -1,0 +1,99 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Sun Dec 13 00:27:09 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Last Successful login time: Sat Dec 12 2026 12:57:24 +02:00
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> SET SERVEROUTPUT ON
+SQL> SHOW CON_NAME
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+SQL> 
+SQL> -- 1. Repeat offenders, measured at the data date (system_parameter
+SQL> --    'data_as_of_date'), because the dataset covers September 2019.
+SQL> CREATE OR REPLACE VIEW vw_repeat_offenders AS
+  2  WITH as_of AS (
+  3    SELECT TO_DATE(fn_get_param('data_as_of_date'), 'YYYY-MM-DD') AS as_of_date
+  4    FROM	 dual
+  5  ),
+  6  cit AS (
+  7    SELECT ve.driver_id,
+  8  	      COUNT(*)	       AS citations,
+  9  	      MAX(s.stop_date) AS last_stop_date
+ 10    FROM	 vehicle ve
+ 11    JOIN	 stop s	  ON s.vehicle_id = ve.vehicle_id
+ 12    JOIN	 violation v ON v.stop_id	  = s.stop_id
+ 13    CROSS  JOIN as_of a
+ 14    WHERE  v.violation_kind = 'CITATION'
+ 15    AND	 s.stop_date >	ADD_MONTHS(TRUNC(a.as_of_date),
+ 16  					-TO_NUMBER(fn_get_param('repeat_window_months')))
+ 17    AND	 s.stop_date <= TRUNC(a.as_of_date)
+ 18    GROUP  BY ve.driver_id
+ 19  ),
+ 20  open_f AS (
+ 21    SELECT driver_id, COUNT(*) AS open_fines, SUM(balance) AS open_balance
+ 22    FROM	 vw_open_fines
+ 23    GROUP  BY driver_id
+ 24  )
+ 25  SELECT d.driver_id,
+ 26  	    d.driver_state,
+ 27  	    c.citations,
+ 28  	    c.last_stop_date,
+ 29  	    NVL(o.open_fines, 0)   AS open_fines,
+ 30  	    NVL(o.open_balance, 0) AS open_balance
+ 31  FROM   driver d
+ 32  JOIN   cit c	   ON c.driver_id = d.driver_id
+ 33  LEFT   JOIN open_f o  ON o.driver_id = d.driver_id
+ 34  CROSS  JOIN as_of a
+ 35  WHERE  fn_is_repeat_offender(d.driver_id, a.as_of_date) = 'Y';
+
+View created.
+
+SQL> 
+SQL> -- 2. Least privilege: the clerk role may read the view and run the check
+SQL> GRANT SELECT  ON vw_repeat_offenders TO traffic_clerk_role;
+
+Grant succeeded.
+
+SQL> GRANT EXECUTE ON fn_dml_restriction  TO traffic_clerk_role;
+
+Grant succeeded.
+
+SQL> 
+SQL> -- Check
+SQL> SELECT COUNT(*) AS repeat_offenders, SUM(open_balance) AS their_open_balance
+  2  FROM   vw_repeat_offenders;
+
+REPEAT_OFFENDERS THEIR_OPEN_BALANCE
+---------------- ------------------
+	     202	   13389000
+
+SQL> 
+SQL> SELECT NVL(fn_dml_restriction, 'ALLOWED (weekend, not a holiday)') AS today_rule
+  2  FROM   dual;
+
+TODAY_RULE
+--------------------------------------------------------------------------------
+ALLOWED (weekend, not a holiday)
+
+SQL> 
+SQL> COLUMN pdb_name FORMAT A30
+SQL> COLUMN db_user	FORMAT A15
+SQL> COLUMN run_at	FORMAT A20
+SQL> SELECT SYS_CONTEXT('USERENV','CON_NAME') AS pdb_name, USER AS db_user,
+  2  	    TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') AS run_at FROM dual;
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-13 00:27:10
+
+SQL> Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0

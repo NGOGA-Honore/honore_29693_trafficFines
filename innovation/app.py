@@ -112,6 +112,22 @@ page = st.sidebar.radio("Page", ["Dashboard", "Find a fine", "Record a payment",
 
 st.caption(f"PDB {info.PDB_NAME} | user {info.DB_USER} | server time {info.SERVER_TIME}")
 
+# ------------------------------------------------------------
+# "Is today allowed?" banner (Phase VI rule, checked by PL/SQL)
+# fn_dml_restriction returns NULL when changes are allowed, otherwise
+# the reason (weekday or public holiday). The app does not decide anything.
+# ------------------------------------------------------------
+try:
+    reason = st.session_state.conn.cursor().callfunc("fn_dml_restriction", str)
+    if reason is None:
+        st.success("Today changes are ALLOWED: it is a weekend and not a public "
+                   "holiday. Payments can be recorded.")
+    else:
+        st.error("Today changes are BLOCKED: " + reason + ". Any payment will be "
+                 "refused by the trigger and written to the audit log as DENIED.")
+except oracledb.Error as e:
+    st.warning("Could not check today's rule: " + ora_message(e))
+
 
 # ------------------------------------------------------------
 # Page 1: Dashboard
@@ -141,6 +157,21 @@ if page == "Dashboard":
 
     st.subheader("Fines by status")
     st.bar_chart(pd.DataFrame({"fines": counts}))
+
+    # Repeat-offender alert list (Phase V function fn_is_repeat_offender,
+    # used inside the view vw_repeat_offenders)
+    st.subheader("Repeat-offender alerts")
+    rep = query("SELECT driver_id, driver_state, citations, "
+                "TO_CHAR(last_stop_date,'YYYY-MM-DD') AS last_stop_date, "
+                "open_fines, open_balance FROM vw_repeat_offenders "
+                "ORDER BY open_balance DESC, citations DESC")
+    r1, r2 = st.columns(2)
+    r1.metric("Repeat offenders", f"{len(rep):,}")
+    r2.metric("Their open balance (RWF)", f"{int(rep.OPEN_BALANCE.sum()):,}")
+    st.caption("A driver is a repeat offender with 3 or more citations in the "
+               "12 months before the data date (rules in SYSTEM_PARAMETER, "
+               "checked by fn_is_repeat_offender).")
+    st.dataframe(rep.head(20), hide_index=True)
 
 
 # ------------------------------------------------------------

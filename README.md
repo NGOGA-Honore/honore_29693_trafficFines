@@ -40,12 +40,14 @@ The data has violations only. **Fine amounts, fines and payments are designed an
 
 ## 3. Phase I – Business Process Modeling
 
-- **Process:** traffic violation recording and fine payment. The officer checks the vehicle; if there is a violation it is recorded, a citation becomes a fine (duplicates are rejected), the driver gets a notice and pays through the gateway or bank, the database checks the rules (weekend/holiday, no overpayment) and records the payment, and the supervisor follows arrears and the audit log.
-- **Modeling tool:** draw.io (diagrams.net), BPMN with 5 swimlanes: Driver, Traffic Police, Traffic Fine System (Oracle PL/SQL), Payment Gateway / Bank, Supervisor. Data activities are marked [C] create, [R] retrieve, [U] update, [D] delete and colour-coded.
-- **Published diagram link (opens without sign-in):** [view the BPMN diagram](https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
-- **Editable source:** [docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio](docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio) (open in draw.io: [edit link](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio))
-- **Diagram image:** [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf)
-- **Explanation document:** [docs/business_process/business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf), with actors, rules and the data activities in [docs/business_process/README.md](docs/business_process/README.md)
+- **Process:** traffic violation recording and fine payment. The officer checks the vehicle and records the violation; a warning ends with no fine, a citation becomes a fine (duplicate tickets are rejected); the driver gets a notice and pays through the gateway, bank or cashier; the system checks the amount is not more than the balance and saves the payment; every night overdue fines are marked and repeat offenders flagged; the supervisor reviews arrears, repeat offenders and the audit history.
+- **Swimlanes (5):** Driver / Vehicle owner, Traffic Police, TrafficFineTrack System, Payment Gateway / Bank / Cashier, Supervisor / Manager. **Decisions (5):** Violation found?, Citation or warning?, Duplicate?, Payment successful?, Amount valid?
+- **Diagram link (opens in draw.io, editable at any time):** [open and edit the BPMN diagram](https://app.diagrams.net/?title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- **View-only link:** [view the BPMN diagram](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- **Modeling tool:** draw.io (diagrams.net)
+- **Source file:** [docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio](docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio). To keep your own editable copy, open the link and use File > Save as (Google Drive or device).
+- **Diagram image:** [PNG](docs/business_process/business_process_diagram.png), [PDF](docs/business_process/business_process_diagram.pdf)
+- **Explanation:** [docs/business_process/business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf) and [docs/business_process/README.md](docs/business_process/README.md)
 
 ## 4. Database design (Phase II and IV)
 

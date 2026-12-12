@@ -122,5 +122,8 @@ This business process model shows how TrafficFineTrack manages the full life cyc
 
 ## 9\. Business Process Diagram Link
 
-**https://app.diagrams.net/?utm\_source=.com#G17crFIOmPPHt9iC\_GMaIHvqLabNps9ytZ#%7B%22pageId%22%3A%22traffic-fine-monochrome%22%7D**
+**[Open and edit the BPMN diagram in draw.io](https://app.diagrams.net/?title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)**
 
+View only: [view the BPMN diagram](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+
+Source file: [docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio](docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio)

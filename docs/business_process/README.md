@@ -89,31 +89,15 @@ The business process starts when a traffic officer records a violation. If the v
 
 ## 4a. Swimlanes in the diagram
 
-|Swimlane|Actors|Responsibility|
-|-|-|-|
-|Driver / Vehicle owner|Driver|Gives plate number and licence, receives the fine notice, pays, receives the receipt|
-|Traffic Police|Traffic officer (camera alerts arrive here too)|Checks the vehicle and driver record, decides if there is a violation, records it, decides citation or warning|
-|Traffic Fine System|Oracle database and PL/SQL (PDB wed_29693_honore_traffic_db)|Rejects duplicate tickets, issues the fine, sends the notice, checks the weekend/holiday rule and the balance, records the payment, writes the audit log, runs the nightly overdue job|
-|Payment Gateway / Bank|MoMo, bank or card operator (external)|Processes the payment request and confirms or refuses it|
-|Supervisor / Manager|Supervisor|Reviews arrears, repeat offenders and the audit log; reverses a wrong payment|
+|Swimlane|Responsibility|
+|-|-|
+|Driver / Vehicle owner|Gives plate number and licence, receives the fine notice, pays, receives the receipt|
+|Traffic Police (officer)|Checks the vehicle, decides if there is a violation, records it with evidence, decides citation or warning|
+|TrafficFineTrack System (database)|Rejects duplicate tickets, creates the fine with its due date, sends the notice, checks the payment amount, saves the payment and logs the change; every night marks overdue fines, adds the late surcharge and flags repeat offenders|
+|Payment Gateway / Bank / Cashier|Processes the payment request and confirms or refuses it|
+|Supervisor / Manager|Reviews arrears, repeat offenders, audit history and reports|
 
-Decision points (exclusive gateways): *Violation found?*, *Citation or warning?*, *Duplicate?*, *Payment successful?*, *Allowed?* (weekend, not a holiday, amount not above the balance).
-
-## 4b. Data activities (C = create, R = retrieve, U = update, D = delete/archive)
-
-|Activity in the diagram|C/R/U/D|Table(s)|Information created or used|
-|-|-|-|-|
-|Check vehicle and driver record|R|VEHICLE, DRIVER|Vehicle, driver and earlier violations|
-|Record violation and evidence|C|STOP, VIOLATION|Date, time, location, charge, citation or warning|
-|Check duplicate ticket|R|VIOLATION|Same vehicle, charge, date and time already stored?|
-|Issue fine (amount from schedule, due date)|C, R|FINE, VIOLATION_TYPE|Fine id, amount, issue and due date, status ISSUED|
-|Send fine notice with reference|R|FINE, DRIVER|Amount owed, due date, reference|
-|Check rules (weekend/holiday, amount <= balance)|R|FINE, HOLIDAYS|Balance still owed, today allowed or not|
-|Record payment, update status and audit|C, U|PAYMENT, FINE, AUDIT_LOG|New payment, amount paid, PARTPAID or PAID, ALLOWED row|
-|Cancel change, log DENIED attempt|C|AUDIT_LOG|DENIED row kept by an autonomous transaction|
-|Apply late surcharge, mark OVERDUE (nightly)|U|FINE|Surcharge and status OVERDUE|
-|Review arrears, repeat offenders, audit log|R|FINE, VIOLATION, AUDIT_LOG|Reports for the supervisor|
-|Reverse a wrong payment (supervisor only)|D, U|PAYMENT, FINE|Payment removed, balance restored; audit rows are never deleted|
+Decision points (exclusive gateways): *Violation found?*, *Citation or warning?*, *Duplicate?*, *Payment successful?*, *Amount valid?*
 
 ## 5. Inputs and Outputs
 
@@ -150,6 +134,8 @@ This business process model shows how TrafficFineTrack manages the full life cyc
 
 ## 9. Business Process Diagram Link
 
-- Published (view, no sign-in): [view the BPMN diagram](https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
-- Editable in draw.io: [edit link](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
-- Tool: draw.io (diagrams.net)
+- **Diagram link (opens in draw.io, editable at any time):** [open and edit the BPMN diagram](https://app.diagrams.net/?title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- **View-only link:** [view the BPMN diagram](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- **Modeling tool:** draw.io (diagrams.net)
+- **Source file:** [docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio](Rwanda_Traffic_Fine_BPMN.drawio). To keep your own editable copy, open the link and use File > Save as (Google Drive or device).
+- Image: [business_process_diagram.png](business_process_diagram.png), [business_process_diagram.pdf](business_process_diagram.pdf)

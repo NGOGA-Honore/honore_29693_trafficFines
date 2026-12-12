@@ -16,13 +16,13 @@
 |Academic Year|2026–2027, Semester I|
 |Phase|Phase I: Business Process Modeling|
 
-## 1\. Business Process Overview
+## 1. Business Process Overview
 
 TrafficFineTrack is an Oracle PL/SQL database system that manages traffic violations, fines, payments, arrears, and repeat offenders. The system ensures that each violation is recorded once, every citation generates a corresponding fine, each payment is linked to a fine, and overdue cases can be detected and reported.
 
 The business process starts when a traffic officer records a violation. If the violation is a **warning**, the system stores the record without creating a fine. If the violation is a **citation**, the system creates a fine, sets a due date, and tracks the amount owed. A cashier or authorized staff member may later record a payment against the fine. The database enforces business rules so that duplicate tickets, overpayments, and unauthorized edits to payment history are blocked.
 
-## 2\. Main Business Actors
+## 2. Main Business Actors
 
 |Actor|Role in the process|
 |-|-|
@@ -31,7 +31,7 @@ The business process starts when a traffic officer records a violation. If the v
 |Database System|Validates business rules, stores transactions, and updates status|
 |Supervisor / Manager|Reviews arrears, repeat offenders, and audit logs|
 
-## 3\. Business Rules
+## 3. Business Rules
 
 1. Every violation must be linked to a vehicle and a violation type.
 2. Only violations classified as **citation** generate fines.
@@ -44,7 +44,7 @@ The business process starts when a traffic officer records a violation. If the v
 9. Repeat offenders are detected based on the number of violations in a rolling 12-month period.
 10. Every important change must be recorded in an audit log.
 
-## 4\. Business Process Steps
+## 4. Business Process Steps
 
 ### Step 1: Record a violation
 
@@ -87,27 +87,52 @@ The business process starts when a traffic officer records a violation. If the v
 * Every insert/update on fines and payments is logged.
 * Supervisors can review arrears, repeat offenders, and audit history.
 
-## 5\. Inputs and Outputs
+## 4a. Swimlanes in the diagram and who is in them
+
+|Swimlane|Actors|Responsibility|
+|-|-|-|
+|Driver|Driver / vehicle owner|Gives plate number and driver details, receives the fine notice, chooses a payment method, pays and receives the receipt|
+|Traffic Police|Traffic officer (camera detection is part of this lane)|Checks the vehicle, decides if there is a violation, records the violation and evidence, calculates the fine and issues the ticket|
+|Traffic Fine System|Oracle database and PL/SQL (cashier and supervisor use it through the app)|Saves violation and fine, sends the fine notice, updates the payment status, keeps reports and the audit log|
+|Payment Gateway / Bank|Bank or mobile-money operator (external)|Processes the payment request, confirms or fails the transaction|
+
+## 4b. Data activities (C = create, R = retrieve, U = update, D = delete/archive)
+
+|Activity in the diagram|C/R/U/D|Table(s) in the database|Information created or used|
+|-|-|-|-|
+|Check vehicle and verify traffic violation|R|VEHICLE, DRIVER, VIOLATION|Vehicle and driver record, earlier violations (repeat offender)|
+|Record violation and evidence|C|STOP, VIOLATION|Date, time, location, charge, citation or warning|
+|Calculate fine amount|R|VIOLATION_TYPE, SYSTEM_PARAMETER|Fine schedule by severity, grace period|
+|Issue fine ticket and reference number|C|FINE|Fine id, amount, issue date, due date, status ISSUED|
+|Save violation and fine details in database|C|VIOLATION, FINE, AUDIT_LOG|Stored records plus an audit row|
+|Generate and send fine notice|R|FINE, DRIVER|Amount owed, due date, reference|
+|Process payment request / confirm transaction|R|FINE, PAYMENT_CHANNEL|Balance still owed, channel open or closed|
+|Update fine payment status|U|FINE|Amount paid, status PARTPAID or PAID|
+|Update reports and payment records|C, U|PAYMENT, AUDIT_LOG|New payment row, receipt, report totals|
+|Overdue check (after the due date)|U|FINE|Status OVERDUE and late surcharge|
+|Cancel a wrong payment (supervisor only)|D (reversal)|PAYMENT, FINE|Payment removed and balance restored; the audit log keeps the history (audit rows are never deleted)|
+
+## 5. Inputs and Outputs
 
 |Category|Examples|
 |-|-|
 |Inputs|violation date, time, location, vehicle data, charge, payment amount|
 |Outputs|fine record, payment receipt, arrears report, repeat-offender list, audit log|
 
-## 6\. Proposed Database Objects
+## 6. Proposed Database Objects
 
 |Object|Purpose|
 |-|-|
 |`driver`|Store generated driver records|
 |`vehicle`|Store vehicle details|
-|`violation\\\_type`|Store violation categories and fine schedule|
+|`violation_type`|Store violation categories and fine schedule|
 |`violation`|Store each violation event|
 |`fine`|Store issued fines and due dates|
 |`payment`|Store payments against fines|
-|`system\\\_parameter`|Store configurable business rules|
-|`audit\\\_log`|Store change history for accountability|
+|`system_parameter`|Store configurable business rules|
+|`audit_log`|Store change history for accountability|
 
-## 7\. Relationship Summary
+## 7. Relationship Summary
 
 * One driver can own many vehicles.
 * One vehicle can have many violations.
@@ -116,11 +141,11 @@ The business process starts when a traffic officer records a violation. If the v
 * One fine can receive one or more payments.
 * Each fine and payment action is recorded in the audit log.
 
-## 8\. Conclusion
+## 8. Conclusion
 
 This business process model shows how TrafficFineTrack manages the full life cycle of a traffic violation, from recording the incident to collecting payment and identifying arrears. The model provides a strong foundation for the Oracle database schema, PL/SQL procedures, triggers, and reports that will be developed in the next phases.
 
-## 9\. Business Process Diagram Link
+## 9. Business Process Diagram Link
 
-**https://app.diagrams.net/?utm\_source=.com#G17crFIOmPPHt9iC\_GMaIHvqLabNps9ytZ#%7B%22pageId%22%3A%22traffic-fine-monochrome%22%7D**
+https://app.diagrams.net/#G17crFIOmPPHt9iC_GMaIHvqLabNps9ytZ
 

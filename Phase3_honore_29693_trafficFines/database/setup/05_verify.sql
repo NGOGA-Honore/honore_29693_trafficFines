@@ -21,7 +21,9 @@ SPOOL 05_verify_output.txt
 
 -- Connect as my admin user to my PDB (Task 2 evidence). If this line fails in SQL
 -- Developer, connect to the PDB as honore_admin first and delete this line.
-CONNECT honore_admin/"honore"@//&host_port/&pdb_name
+-- The password is typed when the script runs; it is not stored in GitHub.
+ACCEPT admin_password CHAR PROMPT 'Password for honore_admin: ' HIDE
+CONNECT honore_admin/"&&admin_password"@//&host_port/&pdb_name
 
 -- 1. Who, where and when: this is the evidence line for the screenshot.
 COLUMN pdb_name FORMAT A36

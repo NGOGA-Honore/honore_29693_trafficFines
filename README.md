@@ -38,12 +38,13 @@
 
 The data has violations only. **Fine amounts, fines and payments are designed and generated** by the project (labelled as designed everywhere). Race, gender and driver city stay in the raw file and are not loaded.
 
-## 3. Business process (Phase I)
+## 3. Phase I – Business Process Modeling
 
-- Tool: **draw.io (diagrams.net)**, BPMN swimlane with 4 lanes: Driver, Traffic Police, Traffic Fine System, Payment Gateway / Bank.
-- Diagram: [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf), source `Rwanda_Traffic_Fine_BPMN.drawio`
-- Published link: https://app.diagrams.net/#G17crFIOmPPHt9iC_GMaIHvqLabNps9ytZ
-- Explanation: [docs/business_process/README.md](docs/business_process/README.md)
+- **Process:** traffic violation recording and fine payment. A traffic officer checks a vehicle; if a violation is found it is recorded with evidence, the fine is calculated and saved, the driver gets a fine notice, pays through the payment gateway or bank, and the fine status and reports are updated. If no violation is found, the case is closed.
+- **Modeling tool:** draw.io (diagrams.net), BPMN with 4 swimlanes: Driver, Traffic Police, Traffic Fine System, Payment Gateway / Bank.
+- **Published diagram link:** https://app.diagrams.net/#G17crFIOmPPHt9iC_GMaIHvqLabNps9ytZ
+- **Diagram:** [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf) (editable source: [Rwanda_Traffic_Fine_BPMN.drawio](docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio))
+- **Explanation document:** [docs/business_process/business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf), with actors, rules and the data activities in [docs/business_process/README.md](docs/business_process/README.md)
 
 ## 4. Database design (Phase II and IV)
 
@@ -75,6 +76,8 @@ You need Oracle 21c XE (or 23ai Free), SQL*Plus or SQL Developer, and Python 3 f
 | 5. Innovation app | Windows | `innovation/install_requirements.bat` once, then `innovation/run_app.bat`, open http://localhost:8501 |
 
 - Each run script saves its output in `tests/results/phaseN/`.
+- The Phase IV brief named `database/tests/`; the Phase VII final structure puts all tests in `tests/`, so the Phase IV test scripts are in `tests/phase4/` (08 to 10).
+- Live demo for the defence (one procedure, one function, a denied action and the audit log): `tests/demo/live_demo.sql`.
 - To start again from zero: `database/ddl/00_drop_all.sql` (deletes all project data of honore_admin).
 - After Phase VI, INSERT/UPDATE/DELETE are **denied on weekdays and holidays**. To rerun Phase IV or V tests on a weekday, first run `EXEC pkg_rule_clock.set_test_date(DATE '2026-12-12')` (a Saturday) in the same session.
 

@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# ============================================================================
+# File     : phase2_fill.py
+# Phase    : II - Data sourcing, normalization and logical design
+# Student  : NGOGA Honore            Student ID : 29693
+# Group    : wed
+# Project  : TrafficFineTrack (repository honore_29693_trafficFines)
+# Course   : INSY 8311 - Database Development with PL/SQL
+# ============================================================================
 """
 Phase II helper: fill the data-dependent parts of the documents from the real raw file.
 

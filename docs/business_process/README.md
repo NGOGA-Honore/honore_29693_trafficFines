@@ -87,30 +87,33 @@ The business process starts when a traffic officer records a violation. If the v
 * Every insert/update on fines and payments is logged.
 * Supervisors can review arrears, repeat offenders, and audit history.
 
-## 4a. Swimlanes in the diagram and who is in them
+## 4a. Swimlanes in the diagram
 
 |Swimlane|Actors|Responsibility|
 |-|-|-|
-|Driver|Driver / vehicle owner|Gives plate number and driver details, receives the fine notice, chooses a payment method, pays and receives the receipt|
-|Traffic Police|Traffic officer (camera detection is part of this lane)|Checks the vehicle, decides if there is a violation, records the violation and evidence, calculates the fine and issues the ticket|
-|Traffic Fine System|Oracle database and PL/SQL (cashier and supervisor use it through the app)|Saves violation and fine, sends the fine notice, updates the payment status, keeps reports and the audit log|
-|Payment Gateway / Bank|Bank or mobile-money operator (external)|Processes the payment request, confirms or fails the transaction|
+|Driver / Vehicle owner|Driver|Gives plate number and licence, receives the fine notice, pays, receives the receipt|
+|Traffic Police|Traffic officer (camera alerts arrive here too)|Checks the vehicle and driver record, decides if there is a violation, records it, decides citation or warning|
+|Traffic Fine System|Oracle database and PL/SQL (PDB wed_29693_honore_traffic_db)|Rejects duplicate tickets, issues the fine, sends the notice, checks the weekend/holiday rule and the balance, records the payment, writes the audit log, runs the nightly overdue job|
+|Payment Gateway / Bank|MoMo, bank or card operator (external)|Processes the payment request and confirms or refuses it|
+|Supervisor / Manager|Supervisor|Reviews arrears, repeat offenders and the audit log; reverses a wrong payment|
+
+Decision points (exclusive gateways): *Violation found?*, *Citation or warning?*, *Duplicate?*, *Payment successful?*, *Allowed?* (weekend, not a holiday, amount not above the balance).
 
 ## 4b. Data activities (C = create, R = retrieve, U = update, D = delete/archive)
 
-|Activity in the diagram|C/R/U/D|Table(s) in the database|Information created or used|
+|Activity in the diagram|C/R/U/D|Table(s)|Information created or used|
 |-|-|-|-|
-|Check vehicle and verify traffic violation|R|VEHICLE, DRIVER, VIOLATION|Vehicle and driver record, earlier violations (repeat offender)|
+|Check vehicle and driver record|R|VEHICLE, DRIVER|Vehicle, driver and earlier violations|
 |Record violation and evidence|C|STOP, VIOLATION|Date, time, location, charge, citation or warning|
-|Calculate fine amount|R|VIOLATION_TYPE, SYSTEM_PARAMETER|Fine schedule by severity, grace period|
-|Issue fine ticket and reference number|C|FINE|Fine id, amount, issue date, due date, status ISSUED|
-|Save violation and fine details in database|C|VIOLATION, FINE, AUDIT_LOG|Stored records plus an audit row|
-|Generate and send fine notice|R|FINE, DRIVER|Amount owed, due date, reference|
-|Process payment request / confirm transaction|R|FINE, PAYMENT_CHANNEL|Balance still owed, channel open or closed|
-|Update fine payment status|U|FINE|Amount paid, status PARTPAID or PAID|
-|Update reports and payment records|C, U|PAYMENT, AUDIT_LOG|New payment row, receipt, report totals|
-|Overdue check (after the due date)|U|FINE|Status OVERDUE and late surcharge|
-|Cancel a wrong payment (supervisor only)|D (reversal)|PAYMENT, FINE|Payment removed and balance restored; the audit log keeps the history (audit rows are never deleted)|
+|Check duplicate ticket|R|VIOLATION|Same vehicle, charge, date and time already stored?|
+|Issue fine (amount from schedule, due date)|C, R|FINE, VIOLATION_TYPE|Fine id, amount, issue and due date, status ISSUED|
+|Send fine notice with reference|R|FINE, DRIVER|Amount owed, due date, reference|
+|Check rules (weekend/holiday, amount <= balance)|R|FINE, HOLIDAYS|Balance still owed, today allowed or not|
+|Record payment, update status and audit|C, U|PAYMENT, FINE, AUDIT_LOG|New payment, amount paid, PARTPAID or PAID, ALLOWED row|
+|Cancel change, log DENIED attempt|C|AUDIT_LOG|DENIED row kept by an autonomous transaction|
+|Apply late surcharge, mark OVERDUE (nightly)|U|FINE|Surcharge and status OVERDUE|
+|Review arrears, repeat offenders, audit log|R|FINE, VIOLATION, AUDIT_LOG|Reports for the supervisor|
+|Reverse a wrong payment (supervisor only)|D, U|PAYMENT, FINE|Payment removed, balance restored; audit rows are never deleted|
 
 ## 5. Inputs and Outputs
 
@@ -147,5 +150,6 @@ This business process model shows how TrafficFineTrack manages the full life cyc
 
 ## 9. Business Process Diagram Link
 
-https://app.diagrams.net/#G17crFIOmPPHt9iC_GMaIHvqLabNps9ytZ
-
+- Published (view, no sign-in): [view the BPMN diagram](https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- Editable in draw.io: [edit link](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- Tool: draw.io (diagrams.net)

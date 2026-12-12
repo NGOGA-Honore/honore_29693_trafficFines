@@ -40,10 +40,11 @@ The data has violations only. **Fine amounts, fines and payments are designed an
 
 ## 3. Phase I – Business Process Modeling
 
-- **Process:** traffic violation recording and fine payment. A traffic officer checks a vehicle; if a violation is found it is recorded with evidence, the fine is calculated and saved, the driver gets a fine notice, pays through the payment gateway or bank, and the fine status and reports are updated. If no violation is found, the case is closed.
-- **Modeling tool:** draw.io (diagrams.net), BPMN with 4 swimlanes: Driver, Traffic Police, Traffic Fine System, Payment Gateway / Bank.
-- **Published diagram link:** https://app.diagrams.net/#G17crFIOmPPHt9iC_GMaIHvqLabNps9ytZ
-- **Diagram:** [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf) (editable source: [Rwanda_Traffic_Fine_BPMN.drawio](docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio))
+- **Process:** traffic violation recording and fine payment. The officer checks the vehicle; if there is a violation it is recorded, a citation becomes a fine (duplicates are rejected), the driver gets a notice and pays through the gateway or bank, the database checks the rules (weekend/holiday, no overpayment) and records the payment, and the supervisor follows arrears and the audit log.
+- **Modeling tool:** draw.io (diagrams.net), BPMN with 5 swimlanes: Driver, Traffic Police, Traffic Fine System (Oracle PL/SQL), Payment Gateway / Bank, Supervisor. Data activities are marked [C] create, [R] retrieve, [U] update, [D] delete and colour-coded.
+- **Published diagram link (opens without sign-in):** [view the BPMN diagram](https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Rwanda_Traffic_Fine_BPMN.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio)
+- **Editable source:** [docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio](docs/business_process/Rwanda_Traffic_Fine_BPMN.drawio) (open in draw.io: [edit link](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fbusiness_process%2FRwanda_Traffic_Fine_BPMN.drawio))
+- **Diagram image:** [docs/business_process/business_process_diagram.pdf](docs/business_process/business_process_diagram.pdf)
 - **Explanation document:** [docs/business_process/business_process_explanation.pdf](docs/business_process/business_process_explanation.pdf), with actors, rules and the data activities in [docs/business_process/README.md](docs/business_process/README.md)
 
 ## 4. Database design (Phase II and IV)

@@ -1,0 +1,31 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+P01   PASS  prc_issue_fine | 2019-10-10 ISSUED
+P02   PASS  prc_issue_fine | ERROR -20005
+P03   PASS  prc_issue_fine | ERROR -20004
+P04   PASS  prc_issue_fine | ERROR -20003
+P05   PASS  prc_record_payment | 24000
+P06   PASS  prc_record_payment | PARTPAID
+P07   PASS  prc_record_payment | 0 PAID
+P08   PASS  prc_record_payment | ERROR -20008
+P09   PASS  prc_record_payment | ERROR -20009
+P10   PASS  prc_record_payment | ERROR -20006
+P11   PASS  prc_record_payment | ERROR -20007
+P12   PASS  prc_record_payment | ERROR -20002
+P13   PASS  prc_reverse_payment | 24000 PARTPAID
+P14   PASS  prc_reverse_payment | ERROR -20010
+P15   PASS  prc_apply_late_surcharges | 380
+P16   PASS  prc_apply_late_surcharges | 0
+P17   PASS  prc_apply_late_surcharges | ERROR -20013
+P18   PASS  prc_driver_account | 1 50000
+P19   PASS  prc_driver_account | ERROR -20011
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+

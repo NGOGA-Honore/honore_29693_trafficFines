@@ -1,0 +1,30 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+F01   PASS  fn_get_param | 30
+F02   PASS  fn_get_param | 30
+F03   PASS  fn_get_param | ERROR -20001
+F04   PASS  fn_fine_balance | 25000
+F05   PASS  fn_fine_balance | 0
+F06   PASS  fn_fine_balance | ERROR -20002
+F07   PASS  fn_calc_late_surcharge | 10000
+F08   PASS  fn_calc_late_surcharge | 0
+F09   PASS  fn_calc_late_surcharge | 0
+F10   PASS  fn_calc_late_surcharge | ERROR -20013
+F11   PASS  fn_is_repeat_offender | Y
+F12   PASS  fn_is_repeat_offender | N
+F13   PASS  fn_is_repeat_offender | N
+F14   PASS  fn_is_repeat_offender | ERROR -20011
+F15   PASS  fn_channel_is_active | Y
+F16   PASS  fn_channel_is_active | Y
+F17   PASS  fn_channel_is_active | N
+F18   PASS  fn_channel_is_active | ERROR -20007
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+

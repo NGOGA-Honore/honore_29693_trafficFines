@@ -1,0 +1,109 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+ TEST_STOP
+----------
+      2436
+
+1 row selected.
+
+
+VIOLATIONS_BEFORE
+-----------------
+                2
+
+1 row selected.
+
+
+1 row deleted.
+
+
+VIOLATIONS_AFTER
+----------------
+               0
+
+1 row selected.
+
+
+ TEST_UNIT
+----------
+         7
+
+1 row selected.
+
+
+STOPS_OF_UNIT_BEFORE
+--------------------
+                  74
+
+1 row selected.
+
+
+STOPS_WITHOUT_UNIT_BEFORE
+-------------------------
+                        0
+
+1 row selected.
+
+
+1 row deleted.
+
+
+STOPS_OF_UNIT_AFTER
+-------------------
+                  0
+
+1 row selected.
+
+
+STOPS_WITHOUT_UNIT_AFTER
+------------------------
+                      74
+
+1 row selected.
+
+
+VEHICLES_OF_DRIVER_1
+--------------------
+                   1
+
+1 row selected.
+
+DELETE FROM driver WHERE driver_id = 1
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (HONORE_ADMIN.FK_VEHICLE_DRIVER) violated - child record found
+
+
+DELETE FROM fine WHERE fine_id = (SELECT MIN(fine_id) FROM payment)
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (HONORE_ADMIN.FK_PAYMENT_FINE) violated - child record found
+
+
+
+Rollback complete.
+
+
+VIOLATIONS_OF_TEST_STOP
+-----------------------
+                      2
+
+1 row selected.
+
+
+STOPS_OF_UNIT
+-------------
+           74
+
+1 row selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:07
+
+1 row selected.
+

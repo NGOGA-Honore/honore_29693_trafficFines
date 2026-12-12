@@ -1,0 +1,101 @@
+Unsafe SQL built: SELECT COUNT(*) FROM fine WHERE status_code = 'NOSUCH' OR '1'='1'
+Unsafe result (injection worked): 1787 fines
+
+PL/SQL procedure successfully completed.
+
+SELECT fn_count_fines_by_status('NOSUCH'' OR ''1''=''1') AS safe_result FROM dual
+       *
+ERROR at line 1:
+ORA-20015: Invalid status value.
+ORA-06512: at "HONORE_ADMIN.FN_COUNT_FINES_BY_STATUS", line 8
+
+
+
+SAFE_RESULT_SHORT
+-----------------
+                0
+
+
+PAID_FINES
+----------
+      1133
+
+
+ FINE_ROWS
+----------
+      1787
+
+SELECT fn_count_rows('fine WHERE 1=1 UNION SELECT COUNT(*) FROM dba_users') AS injected FROM dual
+       *
+ERROR at line 1:
+ORA-20017: Rejected: "fine WHERE 1=1 UNION SELECT COUNT(*) FROM dba_users" is not a valid table name.
+ORA-06512: at "HONORE_ADMIN.FN_COUNT_ROWS", line 18
+
+
+SELECT fn_count_rows('dba_users') AS not_whitelisted FROM dual
+       *
+ERROR at line 1:
+ORA-20016: Table dba_users is not allowed.
+ORA-06512: at "HONORE_ADMIN.FN_COUNT_ROWS", line 11
+
+
+USER is "HONORE_CLERK"
+SELECT COUNT(*) FROM honore_admin.fine
+                                  *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+INSERT INTO honore_admin.payment (fine_id, channel_code, amount) VALUES (5, 'MOMO', 1000)
+                         *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+DELETE FROM honore_admin.audit_log
+                         *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+BEGIN honore_admin.pkg_rule_clock.set_test_date(DATE '2026-12-12'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'HONORE_ADMIN.PKG_RULE_CLOCK' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+CREATE TABLE my_table (x NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+
+OPEN_FINES
+----------
+       654
+
+ERROR: DENIED: INSERT on PAYMENT is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+
+PL/SQL procedure successfully completed.
+
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+Warning: You are no longer connected to ORACLE.
+USER is "HONORE_ADMIN"
+
+  AUDIT_ID CHANGED_AT          DB_USER        TABLE_NAME OPERATI RESULT  MESSAGE
+---------- ------------------- -------------- ---------- ------- ------- --------------------------------------------------------------------------------------------------------------
+        17 2026-12-09 10:38:57 HONORE_CLERK   PAYMENT    INSERT  DENIED  Denied: it is a weekday (Wednesday 2026-12-09)
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:59
+

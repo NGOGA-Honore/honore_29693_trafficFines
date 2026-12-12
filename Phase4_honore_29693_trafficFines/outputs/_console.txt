@@ -1,0 +1,1510 @@
+﻿
+Session altered.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+USER is "HONORE_ADMIN"
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+TABLE_NAME	     TABLESPACE_NAME
+-------------------- ---------------
+AGENCY_UNIT	     TRAFFIC_DATA
+AUDIT_LOG	     TRAFFIC_DATA
+DRIVER		     TRAFFIC_DATA
+FINE		     TRAFFIC_DATA
+FINE_STATUS	     TRAFFIC_DATA
+PAYMENT 	     TRAFFIC_DATA
+PAYMENT_CHANNEL      TRAFFIC_DATA
+STOP		     TRAFFIC_DATA
+SYSTEM_PARAMETER     TRAFFIC_DATA
+VEHICLE 	     TRAFFIC_DATA
+VIOLATION	     TRAFFIC_DATA
+VIOLATION_TYPE	     TRAFFIC_DATA
+
+12 rows selected.
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:21
+
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+CONSTRAINT_NAME 		 TYPE TABLE_NAME	 STATUS   VALIDATED	DELETE_RUL
+-------------------------------- ---- ------------------ -------- ------------- ----------
+NN_AGENCY_UNIT_AGENCY_NAME	 C    AGENCY_UNIT	 ENABLED  VALIDATED
+NN_AGENCY_UNIT_UNIT_ID		 C    AGENCY_UNIT	 ENABLED  VALIDATED
+NN_AGENCY_UNIT_UNIT_NAME	 C    AGENCY_UNIT	 ENABLED  VALIDATED
+PK_AGENCY_UNIT			 P    AGENCY_UNIT	 ENABLED  VALIDATED
+UQ_AGENCY_UNIT_AGENCY_UNIT	 U    AGENCY_UNIT	 ENABLED  VALIDATED
+CK_AUDIT_LOG_OPERATION		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+CK_AUDIT_LOG_RESULT		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_AUDIT_ID		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_CHANGED_AT 	 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_DB_USER		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_OPERATION		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_RESULT		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_TABLE_NAME 	 C    AUDIT_LOG 	 ENABLED  VALIDATED
+PK_AUDIT_LOG			 P    AUDIT_LOG 	 ENABLED  VALIDATED
+CK_DRIVER_DRIVER_STATE		 C    DRIVER		 ENABLED  VALIDATED
+CK_DRIVER_LICENSE_STATE 	 C    DRIVER		 ENABLED  VALIDATED
+NN_DRIVER_CREATED_AT		 C    DRIVER		 ENABLED  VALIDATED
+NN_DRIVER_DRIVER_ID		 C    DRIVER		 ENABLED  VALIDATED
+PK_DRIVER			 P    DRIVER		 ENABLED  VALIDATED
+CK_FINE_AMOUNT			 C    FINE		 ENABLED  VALIDATED
+CK_FINE_AMOUNT_PAID		 C    FINE		 ENABLED  VALIDATED
+CK_FINE_DUE_DATE		 C    FINE		 ENABLED  VALIDATED
+CK_FINE_SURCHARGE_AMOUNT	 C    FINE		 ENABLED  VALIDATED
+NN_FINE_AMOUNT			 C    FINE		 ENABLED  VALIDATED
+NN_FINE_AMOUNT_PAID		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_DUE_DATE		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_FINE_ID 		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_ISSUE_DATE		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_STATUS_CODE		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_SURCHARGE_AMOUNT	 C    FINE		 ENABLED  VALIDATED
+NN_FINE_VIOLATION_ID		 C    FINE		 ENABLED  VALIDATED
+PK_FINE 			 P    FINE		 ENABLED  VALIDATED
+FK_FINE_FINE_STATUS		 R    FINE		 ENABLED  VALIDATED	NO ACTION
+FK_FINE_VIOLATION		 R    FINE		 ENABLED  VALIDATED	NO ACTION
+UQ_FINE_VIOLATION_ID		 U    FINE		 ENABLED  VALIDATED
+CK_FINE_STATUS_IS_CLOSED	 C    FINE_STATUS	 ENABLED  VALIDATED
+NN_FINE_STATUS_IS_CLOSED	 C    FINE_STATUS	 ENABLED  VALIDATED
+NN_FINE_STATUS_STATUS_CODE	 C    FINE_STATUS	 ENABLED  VALIDATED
+NN_FINE_STATUS_STATUS_NAME	 C    FINE_STATUS	 ENABLED  VALIDATED
+PK_FINE_STATUS			 P    FINE_STATUS	 ENABLED  VALIDATED
+UQ_FINE_STATUS_STATUS_NAME	 U    FINE_STATUS	 ENABLED  VALIDATED
+CK_PAYMENT_AMOUNT		 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_AMOUNT		 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CODE 	 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_FINE_ID		 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_PAYMENT_DATE 	 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_PAYMENT_ID		 C    PAYMENT		 ENABLED  VALIDATED
+PK_PAYMENT			 P    PAYMENT		 ENABLED  VALIDATED
+FK_PAYMENT_FINE 		 R    PAYMENT		 ENABLED  VALIDATED	NO ACTION
+FK_PAYMENT_PAYMENT_CHANNEL	 R    PAYMENT		 ENABLED  VALIDATED	NO ACTION
+UQ_PAYMENT_REFERENCE_NO 	 U    PAYMENT		 ENABLED  VALIDATED
+CK_PAYMENT_CHANNEL_IS_ACTIVE	 C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CHANNEL_CODE  C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CHANNEL_NAME  C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_IS_ACTIVE	 C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+PK_PAYMENT_CHANNEL		 P    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+UQ_PAYMENT_CHANNEL_CHANNEL_NAME  U    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+CK_STOP_ACCIDENT_FLAG		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_FATAL_FLAG		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_LATITUDE		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_LONGITUDE		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_STOP_TIME		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_ACCIDENT_FLAG		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_FATAL_FLAG		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_SOURCE_SEQ_ID		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_STOP_DATE		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_STOP_ID 		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_STOP_TIME		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_VEHICLE_ID		 C    STOP		 ENABLED  VALIDATED
+PK_STOP 			 P    STOP		 ENABLED  VALIDATED
+FK_STOP_AGENCY_UNIT		 R    STOP		 ENABLED  VALIDATED	SET NULL
+FK_STOP_VEHICLE 		 R    STOP		 ENABLED  VALIDATED	NO ACTION
+UQ_STOP_SOURCE_SEQ_ID		 U    STOP		 ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_DESCRIPTION  C    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_PARAM_NAME	 C    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_PARAM_VALUE  C    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+PK_SYSTEM_PARAMETER		 P    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+CK_VEHICLE_MODEL_YEAR		 C    VEHICLE		 ENABLED  VALIDATED
+NN_VEHICLE_DRIVER_ID		 C    VEHICLE		 ENABLED  VALIDATED
+NN_VEHICLE_VEHICLE_ID		 C    VEHICLE		 ENABLED  VALIDATED
+PK_VEHICLE			 P    VEHICLE		 ENABLED  VALIDATED
+FK_VEHICLE_DRIVER		 R    VEHICLE		 ENABLED  VALIDATED	NO ACTION
+CK_VIOLATION_CONTRIBUTED_FLAG	 C    VIOLATION 	 ENABLED  VALIDATED
+CK_VIOLATION_VIOLATION_KIND	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_CHARGE_CODE	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_CONTRIBUTED_FLAG	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_STOP_ID		 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_VIOLATION_ID	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_VIOLATION_KIND	 C    VIOLATION 	 ENABLED  VALIDATED
+PK_VIOLATION			 P    VIOLATION 	 ENABLED  VALIDATED
+FK_VIOLATION_STOP		 R    VIOLATION 	 ENABLED  VALIDATED	CASCADE
+FK_VIOLATION_VIOLATION_TYPE	 R    VIOLATION 	 ENABLED  VALIDATED	NO ACTION
+UQ_VIOLATION_STOP_CHARGE	 U    VIOLATION 	 ENABLED  VALIDATED
+CK_VIOLATION_TYPE_BASE_FINE	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+CK_VIOLATION_TYPE_SEVERITY	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+NN_VIOLATION_TYPE_BASE_FINE	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+NN_VIOLATION_TYPE_CHARGE_CODE	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+
+CONSTRAINT_NAME 		 TYPE TABLE_NAME	 STATUS   VALIDATED	DELETE_RUL
+-------------------------------- ---- ------------------ -------- ------------- ----------
+NN_VIOLATION_TYPE_DESCRIPTION	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+NN_VIOLATION_TYPE_SEVERITY	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+PK_VIOLATION_TYPE		 P    VIOLATION_TYPE	 ENABLED  VALIDATED
+
+100 rows selected.
+
+
+SYS_C_NAMES
+-----------
+	  0
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:38
+
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+INDEX_NAME		     TABLE_NAME       UNIQUENESS INDEX_TYPE		TABLESPACE_N
+---------------------------- ---------------- ---------- ---------------------- ------------
+PK_AGENCY_UNIT		     AGENCY_UNIT      UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_AGENCY_UNIT_AGENCY_UNIT   AGENCY_UNIT      UNIQUE	 NORMAL 		TRAFFIC_IDX
+IDX_AUDIT_LOG_TABLE_TIME     AUDIT_LOG	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+PK_AUDIT_LOG		     AUDIT_LOG	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+PK_DRIVER		     DRIVER	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+IDX_FINE_STATUS_DUE_DATE     FINE	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+PK_FINE 		     FINE	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_FINE_VIOLATION_ID	     FINE	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+PK_FINE_STATUS		     FINE_STATUS      UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_FINE_STATUS_STATUS_NAME   FINE_STATUS      UNIQUE	 NORMAL 		TRAFFIC_IDX
+IDX_PAYMENT_CHANNEL_CODE     PAYMENT	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+IDX_PAYMENT_FINE_ID	     PAYMENT	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+IDX_PAYMENT_PAYMENT_DATE     PAYMENT	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+PK_PAYMENT		     PAYMENT	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_PAYMENT_REFERENCE_NO      PAYMENT	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+PK_PAYMENT_CHANNEL	     PAYMENT_CHANNEL  UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_PAYMENT_CHANNEL_CHANNEL_N PAYMENT_CHANNEL  UNIQUE	 NORMAL 		TRAFFIC_IDX
+AME
+
+IDX_STOP_STOP_DATE	     STOP	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+IDX_STOP_UNIT_ID	     STOP	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+IDX_STOP_VEHICLE_ID	     STOP	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+PK_STOP 		     STOP	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_STOP_SOURCE_SEQ_ID	     STOP	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+PK_SYSTEM_PARAMETER	     SYSTEM_PARAMETER UNIQUE	 NORMAL 		TRAFFIC_IDX
+IDX_VEHICLE_DRIVER_ID	     VEHICLE	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+IDX_VEHICLE_UPPER_MAKE	     VEHICLE	      NONUNIQUE  FUNCTION-BASED NORMAL	TRAFFIC_IDX
+PK_VEHICLE		     VEHICLE	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+IDX_VIOLATION_CHARGE_CODE    VIOLATION	      NONUNIQUE  NORMAL 		TRAFFIC_IDX
+PK_VIOLATION		     VIOLATION	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+UQ_VIOLATION_STOP_CHARGE     VIOLATION	      UNIQUE	 NORMAL 		TRAFFIC_IDX
+PK_VIOLATION_TYPE	     VIOLATION_TYPE   UNIQUE	 NORMAL 		TRAFFIC_IDX
+
+30 rows selected.
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:39
+
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+VIEW_NAME		       R
+------------------------------ -
+VW_ACTIVE_CHANNELS	       N
+VW_DAILY_UNIT_ACTIVITY	       N
+VW_FINE_DETAILS 	       N
+VW_FINE_SUMMARY_BY_SEVERITY    N
+VW_OPEN_FINES		       Y
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:39
+
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Table created.
+
+
+Comment created.
+
+
+STAGING_ROWS
+------------
+	   0
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:39
+
+
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Wed Dec 9 10:35:41 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Path used:      Conventional
+Commit point reached - logical record count 120
+Commit point reached - logical record count 240
+Commit point reached - logical record count 360
+Commit point reached - logical record count 480
+Commit point reached - logical record count 600
+Commit point reached - logical record count 720
+Commit point reached - logical record count 840
+Commit point reached - logical record count 960
+Commit point reached - logical record count 1080
+Commit point reached - logical record count 1200
+Commit point reached - logical record count 1320
+Commit point reached - logical record count 1440
+Commit point reached - logical record count 1560
+Commit point reached - logical record count 1680
+Commit point reached - logical record count 1800
+Commit point reached - logical record count 1920
+Commit point reached - logical record count 2040
+Commit point reached - logical record count 2048
+Commit point reached - logical record count 2168
+Commit point reached - logical record count 2288
+Commit point reached - logical record count 2408
+Commit point reached - logical record count 2528
+Commit point reached - logical record count 2648
+Commit point reached - logical record count 2768
+Commit point reached - logical record count 2888
+Commit point reached - logical record count 3008
+Commit point reached - logical record count 3128
+Commit point reached - logical record count 3248
+Commit point reached - logical record count 3368
+Commit point reached - logical record count 3488
+Commit point reached - logical record count 3608
+Commit point reached - logical record count 3728
+Commit point reached - logical record count 3848
+Commit point reached - logical record count 3968
+Commit point reached - logical record count 4088
+Commit point reached - logical record count 4090
+Commit point reached - logical record count 4210
+Commit point reached - logical record count 4330
+Commit point reached - logical record count 4450
+Commit point reached - logical record count 4570
+Commit point reached - logical record count 4690
+Commit point reached - logical record count 4810
+Commit point reached - logical record count 4930
+Commit point reached - logical record count 5050
+Commit point reached - logical record count 5152
+
+Table STG_TRAFFIC_RAW:
+  5152 Rows successfully loaded.
+
+Check the log file:
+  outputs/05_sqlldr.log
+for more information about the load.
+
+
+STAGING_ROWS
+------------
+	5152
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table altered.
+
+
+1 row created.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+   STEP_NO STEP_NAME								  ROWS_CHANGED
+---------- ---------------------------------------------------------------------- ------------
+	 1 TRIM spaces from text values (rows with at least one value changed)		     0
+	 2 Convert date, time, latitude, longitude and year from text			  5152
+	 3 Coordinates 0/0 set to NULL (unknown position)				   251
+	 4 Vehicle year 0 or outside 1950-2027 set to NULL				    18
+	 5 Flags Yes/No, True/False converted to Y/N; outcome upper case		  5152
+	 6 Vehicle type code prefix removed						  5152
+	 7 Make spelling variants merged (punctuation, LANDROVER)			     7
+	 8 Model spelling variants merged (spaces and hyphens removed)			   364
+	 9 Charge description variants merged to the most frequent wording		   876
+	10 Duplicate tickets removed (same stop seqid and same charge)			    15
+
+10 rows selected.
+
+
+  RAW_ROWS CLEAN_ROWS
+---------- ----------
+      5152	 5137
+
+
+     STOPS    CHARGES	   UNITS      MAKES	MODELS
+---------- ---------- ---------- ---------- ----------
+      2925	  260	       7	156	   524
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:49
+
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+7 rows created.
+
+
+260 rows created.
+
+
+Table created.
+
+
+2759 rows created.
+
+
+2759 rows created.
+
+
+Table altered.
+
+
+Table altered.
+
+
+2925 rows created.
+
+
+5137 rows created.
+
+
+1787 rows created.
+
+
+1595 rows created.
+
+
+1595 rows updated.
+
+
+1787 rows updated.
+
+
+1787 rows updated.
+
+
+Commit complete.
+
+
+Table dropped.
+
+
+TABLE_NAME	    ROW_COUNT
+------------------ ----------
+AGENCY_UNIT		    7
+DRIVER			 2759
+VEHICLE 		 2759
+STOP			 2925
+VIOLATION_TYPE		  260
+VIOLATION		 5137
+FINE_STATUS		    4
+PAYMENT_CHANNEL 	    4
+SYSTEM_PARAMETER	    8
+FINE			 1787
+PAYMENT 		 1595
+AUDIT_LOG		    0
+
+12 rows selected.
+
+
+STATUS_COD	FINES
+---------- ----------
+ISSUED		  203
+OVERDUE 	  280
+PAID		 1133
+PARTPAID	  171
+
+
+SEVERITY      CHARGES
+---------- ----------
+MINOR		  167
+MODERATE	   52
+SERIOUS 	   41
+
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER 															 RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN															 2026-12-09 10:35:56
+
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+INSERT INTO fine_status (status_code, status_name) VALUES ('PAID', 'Paid again')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (HONORE_ADMIN.PK_FINE_STATUS) violated
+
+
+INSERT INTO payment (fine_id, channel_code, amount) VALUES (999999, 'MOMO', 1000)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (HONORE_ADMIN.FK_PAYMENT_FINE) violated - parent key not found
+
+
+VALUES ('test-not-null', 1, NULL, '10:00')
+                            *
+ERROR at line 2:
+ORA-01400: cannot insert NULL into ("HONORE_ADMIN"."STOP"."STOP_DATE")
+
+
+INSERT INTO violation (stop_id, charge_code, violation_kind)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (HONORE_ADMIN.UQ_VIOLATION_STOP_CHARGE) violated
+
+
+INSERT INTO fine (violation_id, amount, issue_date, due_date)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (HONORE_ADMIN.UQ_FINE_VIOLATION_ID) violated
+
+
+INSERT INTO payment (fine_id, channel_code, amount)
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_PAYMENT_AMOUNT) violated
+
+
+UPDATE violation_type SET severity = 'EXTREME' WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_VIOLATION_TYPE_SEVERITY) violated
+
+
+UPDATE fine SET amount_paid = amount + surcharge_amount + 1 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_FINE_AMOUNT_PAID) violated
+
+
+UPDATE fine SET due_date = issue_date - 1 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_FINE_DUE_DATE) violated
+
+
+UPDATE stop SET stop_time = '25:61' WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_STOP_STOP_TIME) violated
+
+
+UPDATE vw_active_channels SET is_active = 'N' WHERE channel_code = 'MOMO'
+       *
+ERROR at line 1:
+ORA-01402: view WITH CHECK OPTION where-clause violation
+
+
+DELETE FROM vw_open_fines WHERE ROWNUM = 1
+            *
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view
+
+
+
+1 row created.
+
+
+ DRIVER_ID DR CREATED_AT
+---------- -- ----------------
+      2760 MD 2026-12-09 10:35
+
+1 row selected.
+
+
+Rollback complete.
+
+
+CONSTRAINT_NAME 		 TYPE TABLE_NAME	 STATUS   VALIDATED
+-------------------------------- ---- ------------------ -------- -------------
+NN_AGENCY_UNIT_AGENCY_NAME	 C    AGENCY_UNIT	 ENABLED  VALIDATED
+NN_AGENCY_UNIT_UNIT_ID		 C    AGENCY_UNIT	 ENABLED  VALIDATED
+NN_AGENCY_UNIT_UNIT_NAME	 C    AGENCY_UNIT	 ENABLED  VALIDATED
+PK_AGENCY_UNIT			 P    AGENCY_UNIT	 ENABLED  VALIDATED
+UQ_AGENCY_UNIT_AGENCY_UNIT	 U    AGENCY_UNIT	 ENABLED  VALIDATED
+CK_AUDIT_LOG_OPERATION		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+CK_AUDIT_LOG_RESULT		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_AUDIT_ID		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_CHANGED_AT 	 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_DB_USER		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_OPERATION		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_RESULT		 C    AUDIT_LOG 	 ENABLED  VALIDATED
+NN_AUDIT_LOG_TABLE_NAME 	 C    AUDIT_LOG 	 ENABLED  VALIDATED
+PK_AUDIT_LOG			 P    AUDIT_LOG 	 ENABLED  VALIDATED
+CK_DRIVER_DRIVER_STATE		 C    DRIVER		 ENABLED  VALIDATED
+CK_DRIVER_LICENSE_STATE 	 C    DRIVER		 ENABLED  VALIDATED
+NN_DRIVER_CREATED_AT		 C    DRIVER		 ENABLED  VALIDATED
+NN_DRIVER_DRIVER_ID		 C    DRIVER		 ENABLED  VALIDATED
+PK_DRIVER			 P    DRIVER		 ENABLED  VALIDATED
+CK_FINE_AMOUNT			 C    FINE		 ENABLED  VALIDATED
+CK_FINE_AMOUNT_PAID		 C    FINE		 ENABLED  VALIDATED
+CK_FINE_DUE_DATE		 C    FINE		 ENABLED  VALIDATED
+CK_FINE_SURCHARGE_AMOUNT	 C    FINE		 ENABLED  VALIDATED
+NN_FINE_AMOUNT			 C    FINE		 ENABLED  VALIDATED
+NN_FINE_AMOUNT_PAID		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_DUE_DATE		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_FINE_ID 		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_ISSUE_DATE		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_STATUS_CODE		 C    FINE		 ENABLED  VALIDATED
+NN_FINE_SURCHARGE_AMOUNT	 C    FINE		 ENABLED  VALIDATED
+NN_FINE_VIOLATION_ID		 C    FINE		 ENABLED  VALIDATED
+PK_FINE 			 P    FINE		 ENABLED  VALIDATED
+FK_FINE_FINE_STATUS		 R    FINE		 ENABLED  VALIDATED
+FK_FINE_VIOLATION		 R    FINE		 ENABLED  VALIDATED
+UQ_FINE_VIOLATION_ID		 U    FINE		 ENABLED  VALIDATED
+CK_FINE_STATUS_IS_CLOSED	 C    FINE_STATUS	 ENABLED  VALIDATED
+NN_FINE_STATUS_IS_CLOSED	 C    FINE_STATUS	 ENABLED  VALIDATED
+NN_FINE_STATUS_STATUS_CODE	 C    FINE_STATUS	 ENABLED  VALIDATED
+NN_FINE_STATUS_STATUS_NAME	 C    FINE_STATUS	 ENABLED  VALIDATED
+PK_FINE_STATUS			 P    FINE_STATUS	 ENABLED  VALIDATED
+UQ_FINE_STATUS_STATUS_NAME	 U    FINE_STATUS	 ENABLED  VALIDATED
+CK_PAYMENT_AMOUNT		 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_AMOUNT		 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CODE 	 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_FINE_ID		 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_PAYMENT_DATE 	 C    PAYMENT		 ENABLED  VALIDATED
+NN_PAYMENT_PAYMENT_ID		 C    PAYMENT		 ENABLED  VALIDATED
+PK_PAYMENT			 P    PAYMENT		 ENABLED  VALIDATED
+FK_PAYMENT_FINE 		 R    PAYMENT		 ENABLED  VALIDATED
+FK_PAYMENT_PAYMENT_CHANNEL	 R    PAYMENT		 ENABLED  VALIDATED
+UQ_PAYMENT_REFERENCE_NO 	 U    PAYMENT		 ENABLED  VALIDATED
+CK_PAYMENT_CHANNEL_IS_ACTIVE	 C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CHANNEL_CODE  C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CHANNEL_NAME  C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_IS_ACTIVE	 C    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+PK_PAYMENT_CHANNEL		 P    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+UQ_PAYMENT_CHANNEL_CHANNEL_NAME  U    PAYMENT_CHANNEL	 ENABLED  VALIDATED
+CK_STOP_ACCIDENT_FLAG		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_FATAL_FLAG		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_LATITUDE		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_LONGITUDE		 C    STOP		 ENABLED  VALIDATED
+CK_STOP_STOP_TIME		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_ACCIDENT_FLAG		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_FATAL_FLAG		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_SOURCE_SEQ_ID		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_STOP_DATE		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_STOP_ID 		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_STOP_TIME		 C    STOP		 ENABLED  VALIDATED
+NN_STOP_VEHICLE_ID		 C    STOP		 ENABLED  VALIDATED
+PK_STOP 			 P    STOP		 ENABLED  VALIDATED
+FK_STOP_AGENCY_UNIT		 R    STOP		 ENABLED  VALIDATED
+FK_STOP_VEHICLE 		 R    STOP		 ENABLED  VALIDATED
+UQ_STOP_SOURCE_SEQ_ID		 U    STOP		 ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_DESCRIPTION  C    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_PARAM_NAME	 C    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_PARAM_VALUE  C    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+PK_SYSTEM_PARAMETER		 P    SYSTEM_PARAMETER	 ENABLED  VALIDATED
+CK_VEHICLE_MODEL_YEAR		 C    VEHICLE		 ENABLED  VALIDATED
+NN_VEHICLE_DRIVER_ID		 C    VEHICLE		 ENABLED  VALIDATED
+NN_VEHICLE_VEHICLE_ID		 C    VEHICLE		 ENABLED  VALIDATED
+PK_VEHICLE			 P    VEHICLE		 ENABLED  VALIDATED
+FK_VEHICLE_DRIVER		 R    VEHICLE		 ENABLED  VALIDATED
+CK_VIOLATION_CONTRIBUTED_FLAG	 C    VIOLATION 	 ENABLED  VALIDATED
+CK_VIOLATION_VIOLATION_KIND	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_CHARGE_CODE	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_CONTRIBUTED_FLAG	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_STOP_ID		 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_VIOLATION_ID	 C    VIOLATION 	 ENABLED  VALIDATED
+NN_VIOLATION_VIOLATION_KIND	 C    VIOLATION 	 ENABLED  VALIDATED
+PK_VIOLATION			 P    VIOLATION 	 ENABLED  VALIDATED
+FK_VIOLATION_STOP		 R    VIOLATION 	 ENABLED  VALIDATED
+FK_VIOLATION_VIOLATION_TYPE	 R    VIOLATION 	 ENABLED  VALIDATED
+UQ_VIOLATION_STOP_CHARGE	 U    VIOLATION 	 ENABLED  VALIDATED
+CK_VIOLATION_TYPE_BASE_FINE	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+CK_VIOLATION_TYPE_SEVERITY	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+NN_VIOLATION_TYPE_BASE_FINE	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+NN_VIOLATION_TYPE_CHARGE_CODE	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+
+CONSTRAINT_NAME 		 TYPE TABLE_NAME	 STATUS   VALIDATED
+-------------------------------- ---- ------------------ -------- -------------
+NN_VIOLATION_TYPE_DESCRIPTION	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+NN_VIOLATION_TYPE_SEVERITY	 C    VIOLATION_TYPE	 ENABLED  VALIDATED
+PK_VIOLATION_TYPE		 P    VIOLATION_TYPE	 ENABLED  VALIDATED
+VW_ACTIVE_CHANNELS_CHK		 V    VW_ACTIVE_CHANNELS ENABLED  NOT VALIDATED
+VW_OPEN_FINES_RO		 O    VW_OPEN_FINES	 ENABLED  NOT VALIDATED
+
+102 rows selected.
+
+
+STATUS	 VALIDATED     CONSTRAINTS
+-------- ------------- -----------
+ENABLED  VALIDATED	       109
+ENABLED  NOT VALIDATED		 2
+
+2 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:07
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+ TEST_STOP
+----------
+      2436
+
+1 row selected.
+
+
+VIOLATIONS_BEFORE
+-----------------
+		2
+
+1 row selected.
+
+
+1 row deleted.
+
+
+VIOLATIONS_AFTER
+----------------
+	       0
+
+1 row selected.
+
+
+ TEST_UNIT
+----------
+	 7
+
+1 row selected.
+
+
+STOPS_OF_UNIT_BEFORE
+--------------------
+		  74
+
+1 row selected.
+
+
+STOPS_WITHOUT_UNIT_BEFORE
+-------------------------
+			0
+
+1 row selected.
+
+
+1 row deleted.
+
+
+STOPS_OF_UNIT_AFTER
+-------------------
+		  0
+
+1 row selected.
+
+
+STOPS_WITHOUT_UNIT_AFTER
+------------------------
+		      74
+
+1 row selected.
+
+
+VEHICLES_OF_DRIVER_1
+--------------------
+		   1
+
+1 row selected.
+
+DELETE FROM driver WHERE driver_id = 1
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (HONORE_ADMIN.FK_VEHICLE_DRIVER) violated - child record found
+
+
+DELETE FROM fine WHERE fine_id = (SELECT MIN(fine_id) FROM payment)
+*
+ERROR at line 1:
+ORA-02292: integrity constraint (HONORE_ADMIN.FK_PAYMENT_FINE) violated - child record found
+
+
+
+Rollback complete.
+
+
+VIOLATIONS_OF_TEST_STOP
+-----------------------
+		      2
+
+1 row selected.
+
+
+STOPS_OF_UNIT
+-------------
+	   74
+
+1 row selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:07
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+  RAW_ROWS CLEAN_ROWS VIOLATION_ROWS DISTINCT_STOPS  STOP_ROWS DISTINCT_CHARGES VIOLATION_TYPE_ROWS  CITATIONS	FINE_ROWS
+---------- ---------- -------------- -------------- ---------- ---------------- ------------------- ---------- ----------
+      5152	 5137		5137	       2925	  2925		    260 		260	  1787	     1787
+
+1 row selected.
+
+
+   STEP_NO ROWS_CHANGED
+---------- ------------
+	10	     15
+
+1 row selected.
+
+
+CHECK_NAME			 ORPHANS
+----------------------------- ----------
+vehicle without driver		       0
+stop without vehicle		       0
+stop with unknown unit		       0
+violation without stop		       0
+violation without charge	       0
+fine without violation		       0
+payment without fine		       0
+fine total <> sum of payments	       0
+
+8 rows selected.
+
+
+STATUS	 VALIDATED     CONSTRAINTS
+-------- ------------- -----------
+ENABLED  VALIDATED	       109
+ENABLED  NOT VALIDATED		 2
+
+2 rows selected.
+
+
+SYS_C_NAMES
+-----------
+	  1
+
+1 row selected.
+
+
+STOP_DATE  STOP_ LOCATION_TEXT			UNIT_NAME		     MAKE	CHARGE_CODE
+---------- ----- ------------------------------ ---------------------------- ---------- ---------------
+2019-09-11 09:06 GEORGIA AVE / CRYSTAL SPRINGS	4th District, Wheaton	     TOYOTA	21-706(a)
+		 APARTMENTS
+
+2019-09-11 08:30 S/B OLD GEORGETOWN ROAD @ GREE 2nd District, Bethesda	     JEEP	21-402(a)
+		 NTREE ROAD
+
+2019-09-11 07:42 E VILLAGE AVE E/B & BAY POINT	6th District, Gaithersburg / TOYOTA	21-801.1
+		 PL				 Montgomery Village
+
+2019-09-11 07:40 N/B I-270 @ MD 118 EXIT	1st District, Rockville      NISSAN	21-801.1
+2019-09-11 07:26 E VILLAGE AVE W/B & BAY POINT	6th District, Gaithersburg / SUBA	21-801.1
+		 PL				 Montgomery Village
+
+2019-09-11 07:18 W/B MD 200 @ BONIFANT RD UNDER 1st District, Rockville      HONDA	21-801.1
+		 PASS
+
+2019-09-11 07:17 E VILLAGE AVE E/B & BAY POINT	6th District, Gaithersburg / HONDA	21-801.1
+		 PL				 Montgomery Village
+
+2019-09-11 06:59 E VILLAGE AVE E/B & BAY POINT	6th District, Gaithersburg / TOYOTA	21-801.1
+		 PL				 Montgomery Village
+
+2019-09-11 06:44 E VILLAGE AVE W/B & BAY POINT	6th District, Gaithersburg / TOYOTA	22-406(i1)
+		 PL				 Montgomery Village
+
+2019-09-11 06:35 E VILLAGE AVE E/B & BAY POINT	6th District, Gaithersburg / TOYT	21-801.1
+		 PL				 Montgomery Village
+
+
+10 rows selected.
+
+
+VIOLATION_ VIOLATIONS
+---------- ----------
+WARNING 	 3167
+CITATION	 1787
+ESERO		  183
+
+3 rows selected.
+
+
+CHARGE_CODE	DESCRIPTION						      CITATIONS
+--------------- ------------------------------------------------------------ ----------
+21-801.1	EXCEEDING THE POSTED SPEED LIMIT OF 35 MPH			    220
+16-101(a1)	DRIVING MOTOR VEHICLE ON HIGHWAY WITHOUT REQUIRED LICENSE AN	     96
+		D AUTHORIZATION
+
+16-303(c)	PERSON DRIVING MOTOR VEHICLE ON HIGHWAY OR PUBLIC USE PROPER	     78
+		TY ON SUSPENDED LICENSE AND PRIVILEGE
+
+21-201(a1)	DRIVER FAILURE TO OBEY PROPERLY PLACED TRAFFIC CONTROL DEVIC	     78
+		E INSTRUCTIONS
+
+16-112(c)	FAILURE OF INDIVIDUAL DRIVING ON HIGHWAY TO DISPLAY LICENSE	     73
+		TO UNIFORMED POLICE ON DEMAND
+
+21-901.1(b)	NEGLIGENT DRIVING VEHICLE IN CARELESS AND IMPRUDENT MANNER E	     58
+		NDANGERING PROPERTY, LIFE AND PERSON
+
+16-303(h)	DRIVING WHILE LIC. SUSP. UNDER 16-203, 16-206A2 FAIL TO ATTE	     57
+		ND DIP, 17-106, 26-204/206, 27-103
+
+21-902(b1i)	DRIVING VEH. WHILE IMPAIRED BY ALCOHOL				     54
+21-902(a1i)	DRIVING VEHICLE WHILE UNDER THE INFLUENCE OF ALCOHOL		     54
+13-409(b)	FAILURE TO DISPLAY REGISTRATION CARD UPON DEMAND BY POLICE O	     54
+		FFICER
+
+
+10 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+   FINE_ID STOP_DATE  UNIT_NAME 				    MAKE	 MODEL	      CHARGE_CODE	 BALANCE
+---------- ---------- --------------------------------------------- ------------ ------------ --------------- ----------
+       991 2019-09-05 6th District, Gaithersburg / Montgomery Villa KIA 	 OPTIMA       13-401(h) 	   60000
+		      ge
+
+       992 2019-09-05 3rd District, Silver Spring		    TOYOTA	 CAMRY	      16-303(h) 	   60000
+      1007 2019-09-05 1st District, Rockville			    LINCOLN	 NAVIGATOR    13-401(h) 	   60000
+      1015 2019-09-05 2nd District, Bethesda			    NISSAN	 ALTIMA       13-401(h) 	   60000
+      1036 2019-09-05 4th District, Wheaton			    CADILLAC	 ATS	      16-303(c) 	   60000
+      1146 2019-09-04 5th District, Germantown			    NISSAN	 ALTIMA       16-303(c) 	   60000
+      1148 2019-09-04 3rd District, Silver Spring		    SUBARU	 LEGACY       16-101(a1)	   60000
+      1155 2019-09-04 5th District, Germantown			    SUZUKI	 GSXR1000     16-303(c) 	   60000
+      1156 2019-09-04 5th District, Germantown			    SUZUKI	 GSXR1000     16-101(a1)	   60000
+      1172 2019-09-04 5th District, Germantown			    NISSAN	 ALTIMA       16-303(h) 	   60000
+      1182 2019-09-04 5th District, Germantown			    CHEVY	 COBALT       17-107(a1)	   60000
+      1186 2019-09-04 5th District, Germantown			    CHEVY	 COBALT       13-401(h) 	   60000
+      1198 2019-09-04 5th District, Germantown			    CHRY	 TOWN&COUNTRY 16-101(a1)	   60000
+      1201 2019-09-04 5th District, Germantown			    CHRY	 TOWN&COUNTRY 16-303(c) 	   60000
+      1211 2019-09-04 5th District, Germantown			    SUBA	 4S	      16-303(h) 	   60000
+
+15 rows selected.
+
+
+CHANNEL_CO CHANNEL_NAME 			    I	PAYMENTS
+---------- ---------------------------------------- - ----------
+MOMO	   Mobile money 			    Y	     552
+CARD	   Bank card				    Y	     545
+BANK	   Bank deposit 			    Y	     498
+CASH	   Cash at office			    N	       0
+
+4 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+UNIT_NAME					   STOPS VIOLATIONS  CITATIONS
+--------------------------------------------- ---------- ---------- ----------
+4th District, Wheaton				     528       1050	   370
+3rd District, Silver Spring			     517	922	   316
+5th District, Germantown			     399	673	   316
+2nd District, Bethesda				     623	945	   281
+6th District, Gaithersburg / Montgomery Villa	     422	801	   217
+ge
+
+1st District, Rockville 			     362	566	   183
+Headquarters and Special Operations		      74	180	   104
+
+7 rows selected.
+
+
+STATUS_COD	FINES  TOTAL_DUE TOTAL_PAID
+---------- ---------- ---------- ----------
+ISSUED		  203	 6290000	  0
+OVERDUE 	  280	10915000    1430000
+PAID		 1133	34285000   34285000
+PARTPAID	  171	 5705000    2282000
+
+4 rows selected.
+
+
+STOP_DATE  VIOLATIONS
+---------- ----------
+2019-09-01	  356
+2019-09-03	  601
+2019-09-04	  771
+2019-09-05	  574
+2019-09-06	  549
+2019-09-07	  362
+2019-09-09	  572
+2019-09-10	  705
+
+8 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+VEHICLE_ID MAKE 	MODEL	     MODEL_YEAR      STOPS
+---------- ------------ ------------ ---------- ----------
+      2758						13
+      1373 HYUN 	4S		   2013 	 4
+      1958 FORD 	VAN		   2017 	 4
+      2065 TOYT 	4S		   2017 	 4
+      2230 HONDA	CIVIC		   2019 	 4
+       397 HONDA	ACCORD		   2003 	 3
+       549 HONDA	ACCORD		   2005 	 3
+       960 TOYOTA	CAMRY		   2009 	 3
+      1007 HOND 	4S		   2010 	 3
+      1044 TOYOTA	CAMRY		   2010 	 3
+
+10 rows selected.
+
+
+CHARGES_NEVER_CITED
+-------------------
+		 92
+
+1 row selected.
+
+
+FINES_ABOVE_AVERAGE AVERAGE_FINE
+------------------- ------------
+		681	   30439
+
+1 row selected.
+
+
+SEVERITY   CHARGE_CODE	   DESCRIPTION							 CITATIONS
+---------- --------------- ------------------------------------------------------------ ----------
+MINOR	   16-112(c)	   FAILURE OF INDIVIDUAL DRIVING ON HIGHWAY TO DISPLAY LICENSE		73
+			   TO UNIFORMED POLICE ON DEMAND
+
+MODERATE   21-801.1	   EXCEEDING THE POSTED SPEED LIMIT OF 35 MPH			       220
+SERIOUS    16-101(a1)	   DRIVING MOTOR VEHICLE ON HIGHWAY WITHOUT REQUIRED LICENSE AN 	96
+			   D AUTHORIZATION
+
+
+3 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+   FINE_ID STATUS_NAME	STOP_DATE  UNIT_NAME					 CHARGE_CODE	 SEVERITY    TOTAL_DUE AMOUNT_PAID    BALANCE
+---------- ------------ ---------- --------------------------------------------- --------------- ---------- ---------- ----------- ----------
+	 1 Partly paid	2019-09-11 4th District, Wheaton			 21-706(a)	 SERIOUS	 50000	     20000	30000
+	 2 Paid 	2019-09-11 2nd District, Bethesda			 21-402(a)	 MODERATE	 25000	     25000	    0
+	 3 Paid 	2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1	 MODERATE	 25000	     25000	    0
+				   ge
+
+	 4 Paid 	2019-09-11 1st District, Rockville			 21-801.1	 MODERATE	 25000	     25000	    0
+	 5 Issued	2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1	 MODERATE	 25000		 0	25000
+				   ge
+
+	 6 Issued	2019-09-11 1st District, Rockville			 21-801.1	 MODERATE	 25000		 0	25000
+	 7 Paid 	2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1	 MODERATE	 25000	     25000	    0
+				   ge
+
+	 8 Partly paid	2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1	 MODERATE	 25000	     10000	15000
+				   ge
+
+	 9 Paid 	2019-09-11 6th District, Gaithersburg / Montgomery Villa 22-406(i1)	 MINOR		 10000	     10000	    0
+				   ge
+
+	10 Partly paid	2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1	 MODERATE	 25000	     10000	15000
+				   ge
+
+
+10 rows selected.
+
+
+SEVERITY   STATUS_COD	   FINES  TOTAL_DUE TOTAL_PAID TOTAL_OUTSTANDING
+---------- ---------- ---------- ---------- ---------- -----------------
+MINOR	   ISSUED	      54     540000	     0		  540000
+MINOR	   OVERDUE	      94    1880000	140000		 1740000
+MINOR	   PAID 	     306    3060000    3060000		       0
+MINOR	   PARTPAID	      33     330000	132000		  198000
+MODERATE   ISSUED	      68    1700000	     0		 1700000
+MODERATE   OVERDUE	      85    2975000	350000		 2625000
+MODERATE   PAID 	     405   10125000   10125000		       0
+MODERATE   PARTPAID	      61    1525000	610000		  915000
+SERIOUS    ISSUED	      81    4050000	     0		 4050000
+SERIOUS    OVERDUE	     101    6060000	940000		 5120000
+SERIOUS    PAID 	     422   21100000   21100000		       0
+SERIOUS    PARTPAID	      77    3850000    1540000		 2310000
+
+12 rows selected.
+
+
+STOP_DATE  UNIT_NAME					      STOPS VIOLATIONS	CITATIONS
+---------- --------------------------------------------- ---------- ---------- ----------
+2019-09-10 2nd District, Bethesda				106	   166	       57
+2019-09-10 5th District, Germantown				 79	   106	       46
+2019-09-10 4th District, Wheaton				 94	   163	       44
+2019-09-10 6th District, Gaithersburg / Montgomery Villa	 47	    97	       41
+	   ge
+
+2019-09-10 3rd District, Silver Spring				 72	   108	       26
+2019-09-10 1st District, Rockville				 39	    53	       10
+2019-09-10 Headquarters and Special Operations			 11	    12		0
+
+7 rows selected.
+
+
+STATUS_COD OPEN_FINES OPEN_BALANCE
+---------- ---------- ------------
+ISSUED		  203	   6290000
+PARTPAID	  171	   3423000
+OVERDUE 	  280	   9485000
+
+3 rows selected.
+
+
+CHANNEL_CO CHANNEL_NAME     I
+---------- ---------------- -
+MOMO	   Mobile money     Y
+CARD	   Bank card	    Y
+BANK	   Bank deposit     Y
+
+3 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:11
+
+1 row selected.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Index dropped.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 712617394
+
+-------------------------------------------------------
+| Id  | Operation	  | Name | Rows  | Cost (%CPU)|
+-------------------------------------------------------
+|   0 | SELECT STATEMENT  |	 |   266 |    15   (0)|
+|   1 |  TABLE ACCESS FULL| STOP |   266 |    15   (0)|
+-------------------------------------------------------
+
+8 rows selected.
+
+
+Index created.
+
+
+PL/SQL procedure successfully completed.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 1209060247
+
+---------------------------------------------------------------------------------------
+| Id  | Operation			    | Name		 | Rows  | Cost (%CPU)|
+---------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		    |			 |   358 |     8   (0)|
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| STOP		 |   358 |     8   (0)|
+|   2 |   INDEX RANGE SCAN		    | IDX_STOP_STOP_DATE |   358 |     1   (0)|
+---------------------------------------------------------------------------------------
+
+9 rows selected.
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3338456523
+
+----------------------------------------------------------------------------------------
+| Id  | Operation			    | Name		  | Rows  | Cost (%CPU)|
+----------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		    |			  |	1 |	2   (0)|
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| PAYMENT		  |	1 |	2   (0)|
+|   2 |   INDEX RANGE SCAN		    | IDX_PAYMENT_FINE_ID |	1 |	1   (0)|
+----------------------------------------------------------------------------------------
+
+9 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:13
+
+1 row selected.
+

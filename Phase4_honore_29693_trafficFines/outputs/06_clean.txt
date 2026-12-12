@@ -1,0 +1,84 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Session altered.
+
+
+Table created.
+
+
+Table created.
+
+
+Table altered.
+
+
+1 row created.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Commit complete.
+
+
+   STEP_NO STEP_NAME                                                              ROWS_CHANGED
+---------- ---------------------------------------------------------------------- ------------
+         1 TRIM spaces from text values (rows with at least one value changed)               0
+         2 Convert date, time, latitude, longitude and year from text                     5152
+         3 Coordinates 0/0 set to NULL (unknown position)                                  251
+         4 Vehicle year 0 or outside 1950-2027 set to NULL                                  18
+         5 Flags Yes/No, True/False converted to Y/N; outcome upper case                  5152
+         6 Vehicle type code prefix removed                                               5152
+         7 Make spelling variants merged (punctuation, LANDROVER)                            7
+         8 Model spelling variants merged (spaces and hyphens removed)                     364
+         9 Charge description variants merged to the most frequent wording                 876
+        10 Duplicate tickets removed (same stop seqid and same charge)                      15
+
+10 rows selected.
+
+
+  RAW_ROWS CLEAN_ROWS
+---------- ----------
+      5152       5137
+
+
+     STOPS    CHARGES      UNITS      MAKES     MODELS
+---------- ---------- ---------- ---------- ----------
+      2925        260          7        156        524
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER                                                                                                                          RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN                                                                                                                     2026-12-09 10:35:49
+
+

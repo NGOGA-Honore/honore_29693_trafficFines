@@ -1,0 +1,493 @@
+﻿
+Session altered.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Procedure created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Procedure created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Procedure created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Procedure created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Procedure created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Package created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Package body created.
+
+No errors.
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+SEVERITY   CHARGE_CODE	   DESCRIPTION						   FINES FINE_AMOUNT RANK_IN_SEVERITY OVERALL_RANK
+---------- --------------- -------------------------------------------------- ---------- ----------- ---------------- ------------
+MINOR	   16-112(c)	   FAILURE OF INDIVIDUAL DRIVING ON HIGHWAY TO DISPLA	      73      730000		    1		15
+MINOR	   13-409(b)	   FAILURE TO DISPLAY REGISTRATION CARD UPON DEMAND B	      54      540000		    2		19
+MINOR	   13-411(f)	   DISPLAYING EXPIRED REGISTRATION PLATE ISSUED BY AN	      49      490000		    3		21
+MODERATE   21-801.1	   EXCEEDING THE POSTED SPEED LIMIT OF 35 MPH		     220     5500000		    1		 1
+MODERATE   21-201(a1)	   DRIVER FAILURE TO OBEY PROPERLY PLACED TRAFFIC CON	      78     1950000		    2		 9
+MODERATE   21-801(b)	   FAILURE TO CONTROL VEHICLE SPEED ON HIGHWAY TO AVO	      46     1150000		    3		12
+SERIOUS    16-101(a1)	   DRIVING MOTOR VEHICLE ON HIGHWAY WITHOUT REQUIRED	      96     4800000		    1		 2
+SERIOUS    16-303(c)	   PERSON DRIVING MOTOR VEHICLE ON HIGHWAY OR PUBLIC	      78     3900000		    2		 3
+SERIOUS    21-901.1(b)	   NEGLIGENT DRIVING VEHICLE IN CARELESS AND IMPRUDEN	      58     2900000		    3		 4
+
+9 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+PAYMENT_DA   PAYMENTS  COLLECTED RUNNING_TOTAL PCT_OF_TOTAL_DUE
+---------- ---------- ---------- ------------- ----------------
+2019-09-02	    9	  239000	239000		     .4
+2019-09-03	   19	  566500	805500		    1.4
+2019-09-04	   25	  585500       1391000		    2.4
+2019-09-05	   45	 1012000       2403000		    4.2
+2019-09-06	   58	 1436000       3839000		    6.7
+2019-09-07	   71	 1893000       5732000		     10
+2019-09-08	  105	 2510000       8242000		   14.4
+2019-09-09	  106	 2668500      10910500		   19.1
+2019-09-10	   95	 2107000      13017500		   22.8
+2019-09-11	  124	 3043500      16061000		   28.1
+2019-09-12	   99	 2332000      18393000		   32.2
+2019-09-13	  121	 3022000      21415000		   37.4
+2019-09-14	  123	 2837000      24252000		   42.4
+2019-09-15	   96	 2541500      26793500		   46.8
+2019-09-16	  102	 2377000      29170500		     51
+2019-09-17	  110	 2691000      31861500		   55.7
+2019-09-18	   71	 1648500      33510000		   58.6
+2019-09-19	   57	 1404500      34914500		     61
+2019-09-20	   39	  937500      35852000		   62.7
+2019-09-21	   34	  730000      36582000		     64
+2019-09-22	   19	  402500      36984500		   64.7
+2019-09-23	    9	  175000      37159500		     65
+2019-09-24	   10	  132500      37292000		   65.2
+2019-09-25	    5	  112500      37404500		   65.4
+2019-09-26	    6	   72500      37477000		   65.5
+2019-09-27	    8	   90000      37567000		   65.7
+2019-09-28	    8	  137500      37704500		   65.9
+2019-09-29	    9	  147500      37852000		   66.2
+2019-09-30	    3	   37500      37889500		   66.2
+2019-10-01	    4	   27500      37917000		   66.3
+2019-10-02	    4	   67500      37984500		   66.4
+2019-10-03	    1	   12500      37997000		   66.4
+
+32 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+STOP_DATE   CITATIONS PREVIOUS_DAY CHANGE_VS_PREVIOUS	NEXT_DAY
+---------- ---------- ------------ ------------------ ----------
+2019-09-01	  133					     115
+2019-09-02	  115	       133		  -18	     173
+2019-09-03	  173	       115		   58	     228
+2019-09-04	  228	       173		   55	     160
+2019-09-05	  160	       228		  -68	     227
+2019-09-06	  227	       160		   67	     170
+2019-09-07	  170	       227		  -57	     111
+2019-09-08	  111	       170		  -59	     210
+2019-09-09	  210	       111		   99	     224
+2019-09-10	  224	       210		   14	      36
+2019-09-11	   36	       224		 -188
+
+11 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+  POSITION UNIT_NAME					     CITATIONS PCT_OF_CITATIONS GROUP_1_TOP_3_BOTTOM
+---------- ------------------------------------------------ ---------- ---------------- --------------------
+	 1 4th District, Wheaton				   370		   20.7 		   1
+	 2 3rd District, Silver Spring				   316		   17.7 		   1
+	 3 5th District, Germantown				   316		   17.7 		   1
+	 4 2nd District, Bethesda				   281		   15.7 		   2
+	 5 6th District, Gaithersburg / Montgomery Village	   217		   12.1 		   2
+	 6 1st District, Rockville				   183		   10.2 		   3
+	 7 Headquarters and Special Operations			   104		    5.8 		   3
+
+7 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+ DRIVER_ID    FINE_ID STATUS_COD    BALANCE DUE_DATE   OPEN_FINES DRIVER_TOTAL_BALANCE OLDEST_DUE	  RN
+---------- ---------- ---------- ---------- ---------- ---------- -------------------- ---------- ----------
+      2226	  721 ISSUED	      50000 2019-10-07		7		266000 2019-10-06	   1
+      2644	   48 ISSUED	      50000 2019-10-10		8		255000 2019-10-10	   1
+       825	 1182 OVERDUE	      60000 2019-10-04		6		220000 2019-10-04	   1
+      1084	  606 ISSUED	      50000 2019-10-07		6		220000 2019-10-07	   1
+       677	 1732 OVERDUE	      60000 2019-10-01		5		210000 2019-10-01	   1
+	69	  649 ISSUED	      50000 2019-10-07		5		195000 2019-10-07	   1
+       995	 1198 OVERDUE	      60000 2019-10-04		4		180000 2019-10-04	   1
+      1144	  811 ISSUED	      50000 2019-10-06		5		180000 2019-10-06	   1
+      1333	   19 ISSUED	      50000 2019-10-11		6		180000 2019-10-11	   1
+      2444	 1155 OVERDUE	      60000 2019-10-04		4		171000 2019-10-04	   1
+
+10 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Table created.
+
+
+Procedure created.
+
+No errors.
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+F01   PASS  fn_get_param | 30
+F02   PASS  fn_get_param | 30
+F03   PASS  fn_get_param | ERROR -20001
+F04   PASS  fn_fine_balance | 25000
+F05   PASS  fn_fine_balance | 0
+F06   PASS  fn_fine_balance | ERROR -20002
+F07   PASS  fn_calc_late_surcharge | 10000
+F08   PASS  fn_calc_late_surcharge | 0
+F09   PASS  fn_calc_late_surcharge | 0
+F10   PASS  fn_calc_late_surcharge | ERROR -20013
+F11   PASS  fn_is_repeat_offender | Y
+F12   PASS  fn_is_repeat_offender | N
+F13   PASS  fn_is_repeat_offender | N
+F14   PASS  fn_is_repeat_offender | ERROR -20011
+F15   PASS  fn_channel_is_active | Y
+F16   PASS  fn_channel_is_active | Y
+F17   PASS  fn_channel_is_active | N
+F18   PASS  fn_channel_is_active | ERROR -20007
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+P01   PASS  prc_issue_fine | 2019-10-10 ISSUED
+P02   PASS  prc_issue_fine | ERROR -20005
+P03   PASS  prc_issue_fine | ERROR -20004
+P04   PASS  prc_issue_fine | ERROR -20003
+P05   PASS  prc_record_payment | 24000
+P06   PASS  prc_record_payment | PARTPAID
+P07   PASS  prc_record_payment | 0 PAID
+P08   PASS  prc_record_payment | ERROR -20008
+P09   PASS  prc_record_payment | ERROR -20009
+P10   PASS  prc_record_payment | ERROR -20006
+P11   PASS  prc_record_payment | ERROR -20007
+P12   PASS  prc_record_payment | ERROR -20002
+P13   PASS  prc_reverse_payment | 24000 PARTPAID
+P14   PASS  prc_reverse_payment | ERROR -20010
+P15   PASS  prc_apply_late_surcharges | 380
+P16   PASS  prc_apply_late_surcharges | 0
+P17   PASS  prc_apply_late_surcharges | ERROR -20013
+P18   PASS  prc_driver_account | 1 50000
+P19   PASS  prc_driver_account | ERROR -20011
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+K01   PASS  pkg_fine_service.pay_fine | ERROR Overpayment refused: the balance of fine 5 is 25000 RWF, the amount was 25001 RWF.
+K02   PASS  pkg_fine_service.pay_fine | ERROR Payment channel "BITCOIN" does not exist.
+K03   PASS  pkg_fine_service.pay_fine | 0
+K04   PASS  pkg_fine_service.fine_summary | Fine 5 | Issued | 21-801.1 (MODERATE) | due 2019-10-11 | balance 25000 RWF
+K05   PASS  pkg_fine_service.fine_summary | Fine -1 does not exist.
+K06   PASS  pkg_fine_service.issue_fines_for_stop | ERROR -20005
+K07   PASS  pkg_fine_service.issue_fines_for_stop | ERROR -20012
+K08   PASS  pkg_fine_service.e_overpayment | caught e_overpayment
+
+PL/SQL procedure successfully completed.
+
+SELECT pkg_fine_service.friendly_message(-1, 'x') FROM dual
+       *
+ERROR at line 1:
+ORA-00904: "PKG_FINE_SERVICE"."FRIENDLY_MESSAGE": invalid identifier
+
+
+  DBMS_OUTPUT.PUT_LINE(pkg_fine_service.friendly_message(-1, 'x'));
+                                        *
+ERROR at line 2:
+ORA-06550: line 2, column 41:
+PLS-00302: component 'FRIENDLY_MESSAGE' must be declared
+ORA-06550: line 2, column 3:
+PL/SQL: Statement ignored
+
+
+K09   PASS  pkg_fine_service.pay_fine | OK Payment 1600 recorded. Balance left: 23000 RWF.
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+Second payment failed: ORA-20009: Overpayment refused: the balance of fine 5 is 24000 RWF, the amount was 99999999 RWF.
+T01   PASS  transaction: 2 payments, 2nd fails | 1595 37997000
+issue_fines_for_stop failed: ORA-20005: Violation 3373 already has a fine.
+T02   PASS  transaction: issue_fines_for_stop all-or-nothing | 1786
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+TEST_ OBJECT_NAME			   TEST_TY INPUT_TEXT				  EXPECTED			 ACTUAL 				       RESU
+----- ------------------------------------ ------- -------------------------------------- ------------------------------ --------------------------------------------- ----
+F01   fn_get_param			   NORMAL  due_days				  30				 30					       PASS
+F02   fn_get_param			   EDGE    '  DUE_DAYS ' (case, spaces) 	  30				 30					       PASS
+F03   fn_get_param			   INVALID no_such_rule 			  ERROR -20001			 ERROR -20001				       PASS
+F04   fn_fine_balance			   NORMAL  open fine 5				  25000 			 25000					       PASS
+F05   fn_fine_balance			   EDGE    paid fine 2				  0				 0					       PASS
+F06   fn_fine_balance			   INVALID fine -1				  ERROR -20002			 ERROR -20002				       PASS
+F07   fn_calc_late_surcharge		   NORMAL  open fine, due+1			  10000 			 10000					       PASS
+F08   fn_calc_late_surcharge		   EDGE    open fine, ON the due date		  0				 0					       PASS
+F09   fn_calc_late_surcharge		   EDGE    paid fine, 1 year late		  0				 0					       PASS
+F10   fn_calc_late_surcharge		   INVALID as-of date NULL			  ERROR -20013			 ERROR -20013				       PASS
+F11   fn_is_repeat_offender		   NORMAL  driver 1084 (most citations) 	  Y				 Y					       PASS
+F12   fn_is_repeat_offender		   NORMAL  driver 5 (1 citation)		  N				 N					       PASS
+F13   fn_is_repeat_offender		   EDGE    driver 1084, date 2021 (outside window N				 N					       PASS
+						   )
+
+F14   fn_is_repeat_offender		   INVALID driver -5				  ERROR -20011			 ERROR -20011				       PASS
+F15   fn_channel_is_active		   NORMAL  MOMO 				  Y				 Y					       PASS
+F16   fn_channel_is_active		   EDGE    ' momo ' (lower case, spaces)	  Y				 Y					       PASS
+F17   fn_channel_is_active		   EDGE    CASH (closed channel)		  N				 N					       PASS
+F18   fn_channel_is_active		   INVALID BITCOIN				  ERROR -20007			 ERROR -20007				       PASS
+K01   pkg_fine_service.pay_fine 	   INVALID overpayment by 1 RWF 		  ERROR Overpayment refused	 ERROR Overpayment refused: the balance of fin PASS
+															 e 5 is 25000 RWF, the amount was 25001 RWF.
+
+K02   pkg_fine_service.pay_fine 	   INVALID unknown channel			  ERROR Payment channel "BITCOIN ERROR Payment channel "BITCOIN" does not exis PASS
+											  " does not exist		 t.
+
+K03   pkg_fine_service.pay_fine 	   TXN	   fine after 2 failed payments 	  0				 0					       PASS
+K04   pkg_fine_service.fine_summary	   NORMAL  fine 5				  Fine 5 | Issued		 Fine 5 | Issued | 21-801.1 (MODERATE) | due 2 PASS
+															 019-10-11 | balance 25000 RWF
+
+K05   pkg_fine_service.fine_summary	   INVALID fine -1				  Fine -1 does not exist	 Fine -1 does not exist.		       PASS
+K06   pkg_fine_service.issue_fines_for_sto EDGE    stop already fined			  ERROR -20005			 ERROR -20005				       PASS
+      p
+
+K07   pkg_fine_service.issue_fines_for_sto INVALID stop -1				  ERROR -20012			 ERROR -20012				       PASS
+      p
+
+K08   pkg_fine_service.e_overpayment	   INVALID catch the error by name		  caught e_overpayment		 caught e_overpayment			       PASS
+K09   pkg_fine_service.pay_fine 	   NORMAL  fine 5, 2000 MOMO			  OK Payment			 OK Payment 1600 recorded. Balance left: 23000 PASS
+															  RWF.
+
+P01   prc_issue_fine			   NORMAL  citation 5116, 2019-09-10		  2019-10-10 ISSUED		 2019-10-10 ISSUED			       PASS
+P02   prc_issue_fine			   EDGE    violation already fined		  ERROR -20005			 ERROR -20005				       PASS
+P03   prc_issue_fine			   INVALID a WARNING violation			  ERROR -20004			 ERROR -20004				       PASS
+P04   prc_issue_fine			   INVALID violation -1 			  ERROR -20003			 ERROR -20003				       PASS
+P05   prc_record_payment		   NORMAL  fine 5, 1000 MOMO			  24000 			 24000					       PASS
+P06   prc_record_payment		   NORMAL  status after part payment		  PARTPAID			 PARTPAID				       PASS
+P07   prc_record_payment		   EDGE    pay exactly the balance		  0 PAID			 0 PAID 				       PASS
+P08   prc_record_payment		   INVALID pay a PAID fine			  ERROR -20008			 ERROR -20008				       PASS
+P09   prc_record_payment		   INVALID overpayment 999999			  ERROR -20009			 ERROR -20009				       PASS
+P10   prc_record_payment		   INVALID amount 0				  ERROR -20006			 ERROR -20006				       PASS
+P11   prc_record_payment		   INVALID closed channel CASH			  ERROR -20007			 ERROR -20007				       PASS
+P12   prc_record_payment		   INVALID fine -1				  ERROR -20002			 ERROR -20002				       PASS
+P13   prc_reverse_payment		   NORMAL  reverse the last payment		  24000 PARTPAID		 24000 PARTPAID 			       PASS
+P14   prc_reverse_payment		   INVALID payment -1				  ERROR -20010			 ERROR -20010				       PASS
+P15   prc_apply_late_surcharges 	   NORMAL  as of 2019-10-20, counter starts at 5  380				 380					       PASS
+P16   prc_apply_late_surcharges 	   EDGE    run twice: nothing left to update	  0				 0					       PASS
+P17   prc_apply_late_surcharges 	   INVALID as-of NULL				  ERROR -20013			 ERROR -20013				       PASS
+P18   prc_driver_account		   NORMAL  driver 7 (has open fines)		  1 50000			 1 50000				       PASS
+P19   prc_driver_account		   INVALID driver -1				  ERROR -20011			 ERROR -20011				       PASS
+T01   transaction: 2 payments, 2nd fails   TXN	   payments before 1595, fine total befor 1595 37997000 		 1595 37997000				       PASS
+						   e 37997000
+
+T02   transaction: issue_fines_for_stop al TXN	   stop 974, 1st fine OK then duplicate   1786				 1786					       PASS
+      l-or-nothing
+
+
+48 rows selected.
+
+
+RESU	  TESTS
+---- ----------
+PASS	     48
+
+
+TEST_TY      TESTS
+------- ----------
+EDGE		11
+INVALID 	20
+NORMAL		14
+TXN		 3
+
+
+OBJECT_TYPE		OBJECT_NAME		       STATUS
+----------------------- ------------------------------ -------
+FUNCTION		FN_CALC_LATE_SURCHARGE	       VALID
+FUNCTION		FN_CHANNEL_IS_ACTIVE	       VALID
+FUNCTION		FN_FINE_BALANCE 	       VALID
+FUNCTION		FN_GET_PARAM		       VALID
+FUNCTION		FN_IS_REPEAT_OFFENDER	       VALID
+PACKAGE 		PKG_FINE_SERVICE	       VALID
+PACKAGE BODY		PKG_FINE_SERVICE	       VALID
+PROCEDURE		PRC_APPLY_LATE_SURCHARGES      VALID
+PROCEDURE		PRC_DRIVER_ACCOUNT	       VALID
+PROCEDURE		PRC_ISSUE_FINE		       VALID
+PROCEDURE		PRC_RECORD_PAYMENT	       VALID
+PROCEDURE		PRC_RECORD_TEST 	       VALID
+PROCEDURE		PRC_REVERSE_PAYMENT	       VALID
+
+13 rows selected.
+
+
+COMPILE_ERRORS
+--------------
+	     0
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+

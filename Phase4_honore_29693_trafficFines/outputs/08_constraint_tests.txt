@@ -1,0 +1,215 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+INSERT INTO fine_status (status_code, status_name) VALUES ('PAID', 'Paid again')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (HONORE_ADMIN.PK_FINE_STATUS) violated
+
+
+INSERT INTO payment (fine_id, channel_code, amount) VALUES (999999, 'MOMO', 1000)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (HONORE_ADMIN.FK_PAYMENT_FINE) violated - parent key not found
+
+
+VALUES ('test-not-null', 1, NULL, '10:00')
+                            *
+ERROR at line 2:
+ORA-01400: cannot insert NULL into ("HONORE_ADMIN"."STOP"."STOP_DATE")
+
+
+INSERT INTO violation (stop_id, charge_code, violation_kind)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (HONORE_ADMIN.UQ_VIOLATION_STOP_CHARGE) violated
+
+
+INSERT INTO fine (violation_id, amount, issue_date, due_date)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (HONORE_ADMIN.UQ_FINE_VIOLATION_ID) violated
+
+
+INSERT INTO payment (fine_id, channel_code, amount)
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_PAYMENT_AMOUNT) violated
+
+
+UPDATE violation_type SET severity = 'EXTREME' WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_VIOLATION_TYPE_SEVERITY) violated
+
+
+UPDATE fine SET amount_paid = amount + surcharge_amount + 1 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_FINE_AMOUNT_PAID) violated
+
+
+UPDATE fine SET due_date = issue_date - 1 WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_FINE_DUE_DATE) violated
+
+
+UPDATE stop SET stop_time = '25:61' WHERE ROWNUM = 1
+*
+ERROR at line 1:
+ORA-02290: check constraint (HONORE_ADMIN.CK_STOP_STOP_TIME) violated
+
+
+UPDATE vw_active_channels SET is_active = 'N' WHERE channel_code = 'MOMO'
+       *
+ERROR at line 1:
+ORA-01402: view WITH CHECK OPTION where-clause violation
+
+
+DELETE FROM vw_open_fines WHERE ROWNUM = 1
+            *
+ERROR at line 1:
+ORA-42399: cannot perform a DML operation on a read-only view
+
+
+
+1 row created.
+
+
+ DRIVER_ID DR CREATED_AT
+---------- -- ----------------
+      2760 MD 2026-12-09 10:35
+
+1 row selected.
+
+
+Rollback complete.
+
+
+CONSTRAINT_NAME                  TYPE TABLE_NAME         STATUS   VALIDATED
+-------------------------------- ---- ------------------ -------- -------------
+NN_AGENCY_UNIT_AGENCY_NAME       C    AGENCY_UNIT        ENABLED  VALIDATED
+NN_AGENCY_UNIT_UNIT_ID           C    AGENCY_UNIT        ENABLED  VALIDATED
+NN_AGENCY_UNIT_UNIT_NAME         C    AGENCY_UNIT        ENABLED  VALIDATED
+PK_AGENCY_UNIT                   P    AGENCY_UNIT        ENABLED  VALIDATED
+UQ_AGENCY_UNIT_AGENCY_UNIT       U    AGENCY_UNIT        ENABLED  VALIDATED
+CK_AUDIT_LOG_OPERATION           C    AUDIT_LOG          ENABLED  VALIDATED
+CK_AUDIT_LOG_RESULT              C    AUDIT_LOG          ENABLED  VALIDATED
+NN_AUDIT_LOG_AUDIT_ID            C    AUDIT_LOG          ENABLED  VALIDATED
+NN_AUDIT_LOG_CHANGED_AT          C    AUDIT_LOG          ENABLED  VALIDATED
+NN_AUDIT_LOG_DB_USER             C    AUDIT_LOG          ENABLED  VALIDATED
+NN_AUDIT_LOG_OPERATION           C    AUDIT_LOG          ENABLED  VALIDATED
+NN_AUDIT_LOG_RESULT              C    AUDIT_LOG          ENABLED  VALIDATED
+NN_AUDIT_LOG_TABLE_NAME          C    AUDIT_LOG          ENABLED  VALIDATED
+PK_AUDIT_LOG                     P    AUDIT_LOG          ENABLED  VALIDATED
+CK_DRIVER_DRIVER_STATE           C    DRIVER             ENABLED  VALIDATED
+CK_DRIVER_LICENSE_STATE          C    DRIVER             ENABLED  VALIDATED
+NN_DRIVER_CREATED_AT             C    DRIVER             ENABLED  VALIDATED
+NN_DRIVER_DRIVER_ID              C    DRIVER             ENABLED  VALIDATED
+PK_DRIVER                        P    DRIVER             ENABLED  VALIDATED
+CK_FINE_AMOUNT                   C    FINE               ENABLED  VALIDATED
+CK_FINE_AMOUNT_PAID              C    FINE               ENABLED  VALIDATED
+CK_FINE_DUE_DATE                 C    FINE               ENABLED  VALIDATED
+CK_FINE_SURCHARGE_AMOUNT         C    FINE               ENABLED  VALIDATED
+NN_FINE_AMOUNT                   C    FINE               ENABLED  VALIDATED
+NN_FINE_AMOUNT_PAID              C    FINE               ENABLED  VALIDATED
+NN_FINE_DUE_DATE                 C    FINE               ENABLED  VALIDATED
+NN_FINE_FINE_ID                  C    FINE               ENABLED  VALIDATED
+NN_FINE_ISSUE_DATE               C    FINE               ENABLED  VALIDATED
+NN_FINE_STATUS_CODE              C    FINE               ENABLED  VALIDATED
+NN_FINE_SURCHARGE_AMOUNT         C    FINE               ENABLED  VALIDATED
+NN_FINE_VIOLATION_ID             C    FINE               ENABLED  VALIDATED
+PK_FINE                          P    FINE               ENABLED  VALIDATED
+FK_FINE_FINE_STATUS              R    FINE               ENABLED  VALIDATED
+FK_FINE_VIOLATION                R    FINE               ENABLED  VALIDATED
+UQ_FINE_VIOLATION_ID             U    FINE               ENABLED  VALIDATED
+CK_FINE_STATUS_IS_CLOSED         C    FINE_STATUS        ENABLED  VALIDATED
+NN_FINE_STATUS_IS_CLOSED         C    FINE_STATUS        ENABLED  VALIDATED
+NN_FINE_STATUS_STATUS_CODE       C    FINE_STATUS        ENABLED  VALIDATED
+NN_FINE_STATUS_STATUS_NAME       C    FINE_STATUS        ENABLED  VALIDATED
+PK_FINE_STATUS                   P    FINE_STATUS        ENABLED  VALIDATED
+UQ_FINE_STATUS_STATUS_NAME       U    FINE_STATUS        ENABLED  VALIDATED
+CK_PAYMENT_AMOUNT                C    PAYMENT            ENABLED  VALIDATED
+NN_PAYMENT_AMOUNT                C    PAYMENT            ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CODE          C    PAYMENT            ENABLED  VALIDATED
+NN_PAYMENT_FINE_ID               C    PAYMENT            ENABLED  VALIDATED
+NN_PAYMENT_PAYMENT_DATE          C    PAYMENT            ENABLED  VALIDATED
+NN_PAYMENT_PAYMENT_ID            C    PAYMENT            ENABLED  VALIDATED
+PK_PAYMENT                       P    PAYMENT            ENABLED  VALIDATED
+FK_PAYMENT_FINE                  R    PAYMENT            ENABLED  VALIDATED
+FK_PAYMENT_PAYMENT_CHANNEL       R    PAYMENT            ENABLED  VALIDATED
+UQ_PAYMENT_REFERENCE_NO          U    PAYMENT            ENABLED  VALIDATED
+CK_PAYMENT_CHANNEL_IS_ACTIVE     C    PAYMENT_CHANNEL    ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CHANNEL_CODE  C    PAYMENT_CHANNEL    ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_CHANNEL_NAME  C    PAYMENT_CHANNEL    ENABLED  VALIDATED
+NN_PAYMENT_CHANNEL_IS_ACTIVE     C    PAYMENT_CHANNEL    ENABLED  VALIDATED
+PK_PAYMENT_CHANNEL               P    PAYMENT_CHANNEL    ENABLED  VALIDATED
+UQ_PAYMENT_CHANNEL_CHANNEL_NAME  U    PAYMENT_CHANNEL    ENABLED  VALIDATED
+CK_STOP_ACCIDENT_FLAG            C    STOP               ENABLED  VALIDATED
+CK_STOP_FATAL_FLAG               C    STOP               ENABLED  VALIDATED
+CK_STOP_LATITUDE                 C    STOP               ENABLED  VALIDATED
+CK_STOP_LONGITUDE                C    STOP               ENABLED  VALIDATED
+CK_STOP_STOP_TIME                C    STOP               ENABLED  VALIDATED
+NN_STOP_ACCIDENT_FLAG            C    STOP               ENABLED  VALIDATED
+NN_STOP_FATAL_FLAG               C    STOP               ENABLED  VALIDATED
+NN_STOP_SOURCE_SEQ_ID            C    STOP               ENABLED  VALIDATED
+NN_STOP_STOP_DATE                C    STOP               ENABLED  VALIDATED
+NN_STOP_STOP_ID                  C    STOP               ENABLED  VALIDATED
+NN_STOP_STOP_TIME                C    STOP               ENABLED  VALIDATED
+NN_STOP_VEHICLE_ID               C    STOP               ENABLED  VALIDATED
+PK_STOP                          P    STOP               ENABLED  VALIDATED
+FK_STOP_AGENCY_UNIT              R    STOP               ENABLED  VALIDATED
+FK_STOP_VEHICLE                  R    STOP               ENABLED  VALIDATED
+UQ_STOP_SOURCE_SEQ_ID            U    STOP               ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_DESCRIPTION  C    SYSTEM_PARAMETER   ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_PARAM_NAME   C    SYSTEM_PARAMETER   ENABLED  VALIDATED
+NN_SYSTEM_PARAMETER_PARAM_VALUE  C    SYSTEM_PARAMETER   ENABLED  VALIDATED
+PK_SYSTEM_PARAMETER              P    SYSTEM_PARAMETER   ENABLED  VALIDATED
+CK_VEHICLE_MODEL_YEAR            C    VEHICLE            ENABLED  VALIDATED
+NN_VEHICLE_DRIVER_ID             C    VEHICLE            ENABLED  VALIDATED
+NN_VEHICLE_VEHICLE_ID            C    VEHICLE            ENABLED  VALIDATED
+PK_VEHICLE                       P    VEHICLE            ENABLED  VALIDATED
+FK_VEHICLE_DRIVER                R    VEHICLE            ENABLED  VALIDATED
+CK_VIOLATION_CONTRIBUTED_FLAG    C    VIOLATION          ENABLED  VALIDATED
+CK_VIOLATION_VIOLATION_KIND      C    VIOLATION          ENABLED  VALIDATED
+NN_VIOLATION_CHARGE_CODE         C    VIOLATION          ENABLED  VALIDATED
+NN_VIOLATION_CONTRIBUTED_FLAG    C    VIOLATION          ENABLED  VALIDATED
+NN_VIOLATION_STOP_ID             C    VIOLATION          ENABLED  VALIDATED
+NN_VIOLATION_VIOLATION_ID        C    VIOLATION          ENABLED  VALIDATED
+NN_VIOLATION_VIOLATION_KIND      C    VIOLATION          ENABLED  VALIDATED
+PK_VIOLATION                     P    VIOLATION          ENABLED  VALIDATED
+FK_VIOLATION_STOP                R    VIOLATION          ENABLED  VALIDATED
+FK_VIOLATION_VIOLATION_TYPE      R    VIOLATION          ENABLED  VALIDATED
+UQ_VIOLATION_STOP_CHARGE         U    VIOLATION          ENABLED  VALIDATED
+CK_VIOLATION_TYPE_BASE_FINE      C    VIOLATION_TYPE     ENABLED  VALIDATED
+CK_VIOLATION_TYPE_SEVERITY       C    VIOLATION_TYPE     ENABLED  VALIDATED
+NN_VIOLATION_TYPE_BASE_FINE      C    VIOLATION_TYPE     ENABLED  VALIDATED
+NN_VIOLATION_TYPE_CHARGE_CODE    C    VIOLATION_TYPE     ENABLED  VALIDATED
+
+CONSTRAINT_NAME                  TYPE TABLE_NAME         STATUS   VALIDATED
+-------------------------------- ---- ------------------ -------- -------------
+NN_VIOLATION_TYPE_DESCRIPTION    C    VIOLATION_TYPE     ENABLED  VALIDATED
+NN_VIOLATION_TYPE_SEVERITY       C    VIOLATION_TYPE     ENABLED  VALIDATED
+PK_VIOLATION_TYPE                P    VIOLATION_TYPE     ENABLED  VALIDATED
+VW_ACTIVE_CHANNELS_CHK           V    VW_ACTIVE_CHANNELS ENABLED  NOT VALIDATED
+VW_OPEN_FINES_RO                 O    VW_OPEN_FINES      ENABLED  NOT VALIDATED
+
+102 rows selected.
+
+
+STATUS   VALIDATED     CONSTRAINTS
+-------- ------------- -----------
+ENABLED  VALIDATED             109
+ENABLED  NOT VALIDATED           2
+
+2 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:07
+
+1 row selected.
+

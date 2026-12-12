@@ -1,0 +1,109 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+  AUDIT_ID CHANGED_AT          DB_USER        TABLE_NAME OPERATI RESULT  MESSAGE
+---------- ------------------- -------------- ---------- ------- ------- ------------------------------------------------------------------------------------------
+       618 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       617 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       616 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       615 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       614 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       613 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       612 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       611 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       610 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       609 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       608 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       607 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       606 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       605 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       604 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       603 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       602 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       601 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       600 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       599 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       598 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       597 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       596 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       595 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       594 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       593 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       592 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       591 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       590 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+       589 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Row changed
+
+30 rows selected.
+
+
+  AUDIT_ID CHANGED_AT          DB_USER        TABLE_NAME OPERATI MESSAGE
+---------- ------------------- -------------- ---------- ------- ------------------------------------------------------------------------------------------
+         1 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         2 2026-12-09 10:38:57 HONORE_ADMIN   FINE       UPDATE  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         3 2026-12-09 10:38:57 HONORE_ADMIN   STOP       DELETE  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         4 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER     INSERT  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+        12 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER     INSERT  Denied: it is a public holiday (Boxing Day, Saturday 2026-12-26) [test date 2026-12-26]
+        13 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  Denied: it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01
+                                                                 -02) [test date 2027-01-02]
+
+        15 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  Denied: payments 25001 exceed fine total 25000
+        17 2026-12-09 10:38:57 HONORE_CLERK   PAYMENT    INSERT  Denied: it is a weekday (Wednesday 2026-12-09)
+
+8 rows selected.
+
+
+DB_USER        TABLE_NAME RESULT    ATTEMPTS
+-------------- ---------- ------- ----------
+HONORE_ADMIN   DRIVER     ALLOWED          1
+HONORE_ADMIN   DRIVER     DENIED           2
+HONORE_ADMIN   FINE       ALLOWED          2
+HONORE_ADMIN   FINE       DENIED           1
+HONORE_ADMIN   PAYMENT    ALLOWED        204
+HONORE_ADMIN   PAYMENT    DENIED           3
+HONORE_ADMIN   STOP       DENIED           1
+HONORE_CLERK   PAYMENT    DENIED           1
+
+8 rows selected.
+
+
+  AUDIT_ID TABLE_NAME OPERATI RECORD_ID                                OLD_VALUE                                NEW_VALUE
+---------- ---------- ------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+       618 PAYMENT    INSERT  2003                                                                              fine=966 amount=1000 channel=MOMO
+       617 PAYMENT    INSERT  2002                                                                              fine=958 amount=1000 channel=MOMO
+       616 PAYMENT    INSERT  2001                                                                              fine=957 amount=1000 channel=MOMO
+       615 PAYMENT    INSERT  2000                                                                              fine=956 amount=1000 channel=MOMO
+       614 PAYMENT    INSERT  1999                                                                              fine=935 amount=1000 channel=MOMO
+       613 PAYMENT    INSERT  1998                                                                              fine=933 amount=1000 channel=MOMO
+       612 PAYMENT    INSERT  1997                                                                              fine=932 amount=1000 channel=MOMO
+       611 PAYMENT    INSERT  1996                                                                              fine=928 amount=1000 channel=MOMO
+       610 PAYMENT    INSERT  1995                                                                              fine=927 amount=1000 channel=MOMO
+       609 PAYMENT    INSERT  1994                                                                              fine=922 amount=1000 channel=MOMO
+       608 PAYMENT    INSERT  1993                                                                              fine=921 amount=1000 channel=MOMO
+       607 PAYMENT    INSERT  1992                                                                              fine=920 amount=1000 channel=MOMO
+       606 PAYMENT    INSERT  1991                                                                              fine=919 amount=1000 channel=MOMO
+       605 PAYMENT    INSERT  1990                                                                              fine=918 amount=1000 channel=MOMO
+       604 PAYMENT    INSERT  1989                                                                              fine=908 amount=1000 channel=MOMO
+       603 PAYMENT    INSERT  1988                                                                              fine=907 amount=1000 channel=MOMO
+       602 PAYMENT    INSERT  1987                                                                              fine=905 amount=1000 channel=MOMO
+       601 PAYMENT    INSERT  1986                                                                              fine=904 amount=1000 channel=MOMO
+       600 PAYMENT    INSERT  1985                                                                              fine=903 amount=1000 channel=MOMO
+       599 PAYMENT    INSERT  1984                                                                              fine=899 amount=1000 channel=MOMO
+
+20 rows selected.
+
+
+HOLIDAY                 HOLIDAY_NAME
+----------------------- --------------------------------------------------------------------------------
+2026-12-25 FRI          Christmas Day
+2026-12-26 SAT          Boxing Day
+2027-01-01 FRI          New Year's Day
+2027-01-02 SAT          New Year (holiday by Presidential Order)
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:39:01
+

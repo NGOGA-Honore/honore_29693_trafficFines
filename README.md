@@ -158,6 +158,20 @@ honore_29693_trafficFines/
 `-- screenshots/     phase3/ ... phase7/ evidence (PDB name visible)
 ```
 
+### Phase folders
+
+Each phase was also submitted as its own folder:
+
+- [phase0_honore_29693_trafficFines](phase0_honore_29693_trafficFines/) – Phase 0
+- [Phase1_honore_29693_trafficFines](Phase1_honore_29693_trafficFines/) – Phase I, Business Process Modeling
+- [Phase2_honore_29693_trafficFines](Phase2_honore_29693_trafficFines/) – Phase II, Data Sourcing and Normalization
+- [Phase3_honore_29693_trafficFines](Phase3_honore_29693_trafficFines/) – Phase III, Database Creation
+- [Phase4_honore_29693_trafficFines](Phase4_honore_29693_trafficFines/) – Phase IV, Tables and Data Loading
+- [Phase5_honore_29693_trafficFines](Phase5_honore_29693_trafficFines/) – Phase V, PL/SQL Development
+- [Phase6_honore_29693_trafficFines](Phase6_honore_29693_trafficFines/) – Phase VI, Advanced Programming and Auditing
+
+Phase VII is the final structure at the root of the repository.
+
 ## 12. References
 
 IremboGov. (n.d.). *How to check and pay for traffic fines* [Support article]. https://support.irembo.gov.rw/en/support/solutions/articles/47001246549-how-to-check-and-pay-for-traffic-fines

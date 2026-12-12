@@ -1,0 +1,39 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+K01   PASS  pkg_fine_service.pay_fine | ERROR Overpayment refused: the balance of fine 5 is 25000 RWF, the amount was 25001 RWF.
+K02   PASS  pkg_fine_service.pay_fine | ERROR Payment channel "BITCOIN" does not exist.
+K03   PASS  pkg_fine_service.pay_fine | 0
+K04   PASS  pkg_fine_service.fine_summary | Fine 5 | Issued | 21-801.1 (MODERATE) | due 2019-10-11 | balance 25000 RWF
+K05   PASS  pkg_fine_service.fine_summary | Fine -1 does not exist.
+K06   PASS  pkg_fine_service.issue_fines_for_stop | ERROR -20005
+K07   PASS  pkg_fine_service.issue_fines_for_stop | ERROR -20012
+K08   PASS  pkg_fine_service.e_overpayment | caught e_overpayment
+
+PL/SQL procedure successfully completed.
+
+SELECT pkg_fine_service.friendly_message(-1, 'x') FROM dual
+       *
+ERROR at line 1:
+ORA-00904: "PKG_FINE_SERVICE"."FRIENDLY_MESSAGE": invalid identifier
+
+
+  DBMS_OUTPUT.PUT_LINE(pkg_fine_service.friendly_message(-1, 'x'));
+                                        *
+ERROR at line 2:
+ORA-06550: line 2, column 41:
+PLS-00302: component 'FRIENDLY_MESSAGE' must be declared
+ORA-06550: line 2, column 3:
+PL/SQL: Statement ignored
+
+
+K09   PASS  pkg_fine_service.pay_fine | OK Payment 1600 recorded. Balance left: 23000 RWF.
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+

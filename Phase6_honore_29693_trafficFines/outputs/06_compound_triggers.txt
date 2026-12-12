@@ -1,0 +1,56 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+TRIGGER_NAME               TRIGGER_TYPE     TRIGGERING_EVENT
+-------------------------- ---------------- ----------------------------
+TABLE_NAME   STATUS
+------------ --------
+TRG_DRIVER_DML_RULE        BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+DRIVER       ENABLED
+
+TRG_FINE_COMPOUND          COMPOUND         INSERT OR UPDATE OR DELETE
+FINE         ENABLED
+
+TRG_HOLIDAYS_ROW           BEFORE EACH ROW  INSERT OR UPDATE
+HOLIDAYS     ENABLED
+
+
+TRIGGER_NAME               TRIGGER_TYPE     TRIGGERING_EVENT
+-------------------------- ---------------- ----------------------------
+TABLE_NAME   STATUS
+------------ --------
+TRG_PAYMENT_COMPOUND       COMPOUND         INSERT OR UPDATE OR DELETE
+PAYMENT      ENABLED
+
+TRG_STOP_DML_RULE          BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+STOP         ENABLED
+
+TRG_VEHICLE_DML_RULE       BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+VEHICLE      ENABLED
+
+
+TRIGGER_NAME               TRIGGER_TYPE     TRIGGERING_EVENT
+-------------------------- ---------------- ----------------------------
+TABLE_NAME   STATUS
+------------ --------
+TRG_VIOLATION_DML_RULE     BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+VIOLATION    ENABLED
+
+
+7 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:56
+

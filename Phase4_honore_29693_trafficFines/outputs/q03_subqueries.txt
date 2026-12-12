@@ -1,0 +1,54 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+VEHICLE_ID MAKE         MODEL        MODEL_YEAR      STOPS
+---------- ------------ ------------ ---------- ----------
+      2758                                              13
+      1373 HYUN         4S                 2013          4
+      1958 FORD         VAN                2017          4
+      2065 TOYT         4S                 2017          4
+      2230 HONDA        CIVIC              2019          4
+       397 HONDA        ACCORD             2003          3
+       549 HONDA        ACCORD             2005          3
+       960 TOYOTA       CAMRY              2009          3
+      1007 HOND         4S                 2010          3
+      1044 TOYOTA       CAMRY              2010          3
+
+10 rows selected.
+
+
+CHARGES_NEVER_CITED
+-------------------
+                 92
+
+1 row selected.
+
+
+FINES_ABOVE_AVERAGE AVERAGE_FINE
+------------------- ------------
+                681        30439
+
+1 row selected.
+
+
+SEVERITY   CHARGE_CODE     DESCRIPTION                                                   CITATIONS
+---------- --------------- ------------------------------------------------------------ ----------
+MINOR      16-112(c)       FAILURE OF INDIVIDUAL DRIVING ON HIGHWAY TO DISPLAY LICENSE          73
+                           TO UNIFORMED POLICE ON DEMAND
+
+MODERATE   21-801.1        EXCEEDING THE POSTED SPEED LIMIT OF 35 MPH                          220
+SERIOUS    16-101(a1)      DRIVING MOTOR VEHICLE ON HIGHWAY WITHOUT REQUIRED LICENSE AN         96
+                           D AUTHORIZATION
+
+
+3 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+

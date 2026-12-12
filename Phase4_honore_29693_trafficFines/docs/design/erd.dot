@@ -1,0 +1,44 @@
+// NGOGA Honore, 29693, group wed, TrafficFineTrack - Phase IV final ERD (crow's foot)
+// Render: dot -Tpng erd.dot -o erd.png
+digraph TrafficFineTrack {
+  graph [rankdir=LR, splines=spline, nodesep=0.6, ranksep=1.1, fontname="Helvetica",
+         label="TrafficFineTrack - final ERD (Phase IV)   NGOGA Honore 29693 group wed\nPK primary key, FK foreign key, UQ unique, CK check.  Line ends: crow's foot = many, bar = one, circle = optional",
+         labelloc=t, fontsize=14];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, dir=both];
+
+  AGENCY_UNIT [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>AGENCY_UNIT</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK unit_id NUMBER(6)</TD></TR><TR><TD ALIGN="LEFT">UQ1 agency_name VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">UQ1 unit_name VARCHAR2(60)</TD></TR></TABLE>>];
+  DRIVER [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>DRIVER</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK driver_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">CK driver_state VARCHAR2(2)</TD></TR><TR><TD ALIGN="LEFT">CK license_state VARCHAR2(2)</TD></TR><TR><TD ALIGN="LEFT">created_at DATE (default)</TD></TR></TABLE>>];
+  VEHICLE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>VEHICLE</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK vehicle_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK driver_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">reg_state, vehicle_type</TD></TR><TR><TD ALIGN="LEFT">CK model_year NUMBER(4)</TD></TR><TR><TD ALIGN="LEFT">make, model, color</TD></TR></TABLE>>];
+  STOP [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>STOP</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK stop_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">UQ source_seq_id VARCHAR2(36)</TD></TR><TR><TD ALIGN="LEFT">FK vehicle_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK unit_id NUMBER(6) (optional)</TD></TR><TR><TD ALIGN="LEFT">stop_date DATE, CK stop_time</TD></TR><TR><TD ALIGN="LEFT">location_text, CK latitude, CK longitude</TD></TR><TR><TD ALIGN="LEFT">CK accident_flag, CK fatal_flag</TD></TR></TABLE>>];
+  VIOLATION_TYPE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>VIOLATION_TYPE</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK charge_code VARCHAR2(15)</TD></TR><TR><TD ALIGN="LEFT">description VARCHAR2(120)</TD></TR><TR><TD ALIGN="LEFT">article VARCHAR2(30)</TD></TR><TR><TD ALIGN="LEFT">CK severity VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">CK base_fine NUMBER(10,2)</TD></TR></TABLE>>];
+  VIOLATION [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#FFF4E5"><TR><TD BGCOLOR="#C55A11"><FONT COLOR="white"><B>VIOLATION (junction)</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK violation_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK UQ1 stop_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK UQ1 charge_code VARCHAR2(15)</TD></TR><TR><TD ALIGN="LEFT">CK violation_kind VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">CK contributed_flag CHAR(1)</TD></TR></TABLE>>];
+  FINE_STATUS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>FINE_STATUS</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK status_code VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">UQ status_name VARCHAR2(30)</TD></TR><TR><TD ALIGN="LEFT">CK is_closed CHAR(1)</TD></TR></TABLE>>];
+  FINE [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E9F5EC"><TR><TD BGCOLOR="#548235"><FONT COLOR="white"><B>FINE</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK fine_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK UQ violation_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK status_code VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">CK amount, CK surcharge_amount</TD></TR><TR><TD ALIGN="LEFT">CK amount_paid NUMBER(10,2)</TD></TR><TR><TD ALIGN="LEFT">issue_date, CK due_date DATE</TD></TR></TABLE>>];
+  PAYMENT_CHANNEL [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#EEF3FA"><TR><TD BGCOLOR="#2F5597"><FONT COLOR="white"><B>PAYMENT_CHANNEL</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK channel_code VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">UQ channel_name VARCHAR2(40)</TD></TR><TR><TD ALIGN="LEFT">CK is_active CHAR(1)</TD></TR></TABLE>>];
+  PAYMENT [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#E9F5EC"><TR><TD BGCOLOR="#548235"><FONT COLOR="white"><B>PAYMENT</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK payment_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK fine_id NUMBER(8)</TD></TR><TR><TD ALIGN="LEFT">FK channel_code VARCHAR2(10)</TD></TR><TR><TD ALIGN="LEFT">CK amount NUMBER(10,2)</TD></TR><TR><TD ALIGN="LEFT">payment_date DATE (default)</TD></TR><TR><TD ALIGN="LEFT">UQ reference_no VARCHAR2(30)</TD></TR></TABLE>>];
+  SYSTEM_PARAMETER [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F2F2F2"><TR><TD BGCOLOR="#7F7F7F"><FONT COLOR="white"><B>SYSTEM_PARAMETER</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK param_name VARCHAR2(30)</TD></TR><TR><TD ALIGN="LEFT">param_value, description</TD></TR><TR><TD ALIGN="LEFT">(no FK: settings)</TD></TR></TABLE>>];
+  AUDIT_LOG [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F2F2F2"><TR><TD BGCOLOR="#7F7F7F"><FONT COLOR="white"><B>AUDIT_LOG</B></FONT></TD></TR>
+   <TR><TD ALIGN="LEFT">PK audit_id NUMBER(10)</TD></TR><TR><TD ALIGN="LEFT">table_name, CK operation, CK result</TD></TR><TR><TD ALIGN="LEFT">record_id, old_value, new_value</TD></TR><TR><TD ALIGN="LEFT">message, db_user, os_user, changed_at</TD></TR><TR><TD ALIGN="LEFT">(no FK: must survive deletes)</TD></TR></TABLE>>];
+
+  DRIVER -> VEHICLE           [arrowtail=teetee, arrowhead=crowtee, label="has  (NO ACTION)"];
+  VEHICLE -> STOP             [arrowtail=teetee, arrowhead=crowodot, label="is stopped  (NO ACTION)"];
+  AGENCY_UNIT -> STOP         [arrowtail=teeodot, arrowhead=crowodot, label="makes  (SET NULL)"];
+  STOP -> VIOLATION           [arrowtail=teetee, arrowhead=crowtee, label="records  (CASCADE)"];
+  VIOLATION_TYPE -> VIOLATION [arrowtail=teetee, arrowhead=crowodot, label="classifies  (NO ACTION)"];
+  VIOLATION -> FINE           [arrowtail=teetee, arrowhead=teeodot, label="is fined  (NO ACTION)"];
+  FINE_STATUS -> FINE         [arrowtail=teetee, arrowhead=crowodot, label="describes  (NO ACTION)"];
+  FINE -> PAYMENT             [arrowtail=teetee, arrowhead=crowodot, label="is paid by  (NO ACTION)"];
+  PAYMENT_CHANNEL -> PAYMENT  [arrowtail=teetee, arrowhead=crowodot, label="carries  (NO ACTION)"];
+}

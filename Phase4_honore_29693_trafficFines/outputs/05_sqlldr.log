@@ -1,0 +1,95 @@
+
+SQL*Loader: Release 21.0.0.0.0 - Production on Wed Dec 9 10:35:41 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Control File:   database/dml/05_staging.ctl
+Character Set UTF8 specified for all input.
+
+Data File:      data/staging/traffic_violations_first5000.csv
+  Bad File:     outputs/05_sqlldr.bad
+  Discard File:  none specified
+ 
+ (Allow all discards)
+
+Number to load: ALL
+Number to skip: 1
+Errors allowed: 0
+Bind array:     250 rows, maximum of 1048576 bytes
+Continuation:    none specified
+Path used:      Conventional
+
+Table STG_TRAFFIC_RAW, loaded from every logical record.
+Insert option in effect for this table: TRUNCATE
+TRAILING NULLCOLS option in effect
+
+   Column Name                  Position   Len  Term Encl Datatype
+------------------------------ ---------- ----- ---- ---- ---------------------
+LOAD_ROW_NO                                               RECNUM
+SEQID                               FIRST   200   ,  O(") CHARACTER            
+DATE_OF_STOP                         NEXT   200   ,  O(") CHARACTER            
+TIME_OF_STOP                         NEXT   200   ,  O(") CHARACTER            
+AGENCY                               NEXT   200   ,  O(") CHARACTER            
+SUBAGENCY                            NEXT   200   ,  O(") CHARACTER            
+DESCRIPTION                          NEXT   200   ,  O(") CHARACTER            
+LOCATION                             NEXT   200   ,  O(") CHARACTER            
+LATITUDE                             NEXT   200   ,  O(") CHARACTER            
+LONGITUDE                            NEXT   200   ,  O(") CHARACTER            
+ACCIDENT                             NEXT   200   ,  O(") CHARACTER            
+BELTS                                NEXT   200   ,  O(") CHARACTER            
+PERSONAL_INJURY                      NEXT   200   ,  O(") CHARACTER            
+PROPERTY_DAMAGE                      NEXT   200   ,  O(") CHARACTER            
+FATAL                                NEXT   200   ,  O(") CHARACTER            
+COMMERCIAL_LICENSE                   NEXT   200   ,  O(") CHARACTER            
+HAZMAT                               NEXT   200   ,  O(") CHARACTER            
+COMMERCIAL_VEHICLE                   NEXT   200   ,  O(") CHARACTER            
+ALCOHOL                              NEXT   200   ,  O(") CHARACTER            
+WORK_ZONE                            NEXT   200   ,  O(") CHARACTER            
+SEARCH_CONDUCTED                     NEXT   200   ,  O(") CHARACTER            
+SEARCH_DISPOSITION                   NEXT   200   ,  O(") CHARACTER            
+SEARCH_OUTCOME                       NEXT   200   ,  O(") CHARACTER            
+SEARCH_REASON                        NEXT   200   ,  O(") CHARACTER            
+SEARCH_REASON_FOR_STOP               NEXT   200   ,  O(") CHARACTER            
+SEARCH_TYPE                          NEXT   200   ,  O(") CHARACTER            
+SEARCH_ARREST_REASON                 NEXT   200   ,  O(") CHARACTER            
+STATE                                NEXT   200   ,  O(") CHARACTER            
+VEHICLETYPE                          NEXT   200   ,  O(") CHARACTER            
+YEAR                                 NEXT   200   ,  O(") CHARACTER            
+MAKE                                 NEXT   200   ,  O(") CHARACTER            
+MODEL                                NEXT   200   ,  O(") CHARACTER            
+COLOR                                NEXT   200   ,  O(") CHARACTER            
+VIOLATION_TYPE                       NEXT   200   ,  O(") CHARACTER            
+CHARGE                               NEXT   200   ,  O(") CHARACTER            
+ARTICLE                              NEXT   200   ,  O(") CHARACTER            
+CONTRIBUTED_TO_ACCIDENT              NEXT   200   ,  O(") CHARACTER            
+RACE                                 NEXT   200   ,  O(") CHARACTER            
+GENDER                               NEXT   200   ,  O(") CHARACTER            
+DRIVER_CITY                          NEXT   200   ,  O(") CHARACTER            
+DRIVER_STATE                         NEXT   200   ,  O(") CHARACTER            
+DL_STATE                             NEXT   200   ,  O(") CHARACTER            
+ARREST_TYPE                          NEXT   200   ,  O(") CHARACTER            
+GEOLOCATION                          NEXT   200   ,  O(") CHARACTER            
+
+value used for ROWS parameter changed from 250 to 120
+
+Table STG_TRAFFIC_RAW:
+  5152 Rows successfully loaded.
+  0 Rows not loaded due to data errors.
+  0 Rows not loaded because all WHEN clauses were failed.
+  0 Rows not loaded because all fields were null.
+
+
+Space allocated for bind array:                1045080 bytes(120 rows)
+Read   buffer bytes: 1048576
+
+Total logical records skipped:          1
+Total logical records read:          5152
+Total logical records rejected:         0
+Total logical records discarded:        0
+
+Run began on Wed Dec 09 10:35:41 2026
+Run ended on Wed Dec 09 10:35:48 2026
+
+Elapsed time was:     00:00:07.87
+CPU time was:         00:00:00.17

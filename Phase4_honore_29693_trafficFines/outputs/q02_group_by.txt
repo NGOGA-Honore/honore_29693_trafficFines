@@ -1,0 +1,50 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+UNIT_NAME                                          STOPS VIOLATIONS  CITATIONS
+--------------------------------------------- ---------- ---------- ----------
+4th District, Wheaton                                528       1050        370
+3rd District, Silver Spring                          517        922        316
+5th District, Germantown                             399        673        316
+2nd District, Bethesda                               623        945        281
+6th District, Gaithersburg / Montgomery Villa        422        801        217
+ge
+
+1st District, Rockville                              362        566        183
+Headquarters and Special Operations                   74        180        104
+
+7 rows selected.
+
+
+STATUS_COD      FINES  TOTAL_DUE TOTAL_PAID
+---------- ---------- ---------- ----------
+ISSUED            203    6290000          0
+OVERDUE           280   10915000    1430000
+PAID             1133   34285000   34285000
+PARTPAID          171    5705000    2282000
+
+4 rows selected.
+
+
+STOP_DATE  VIOLATIONS
+---------- ----------
+2019-09-01        356
+2019-09-03        601
+2019-09-04        771
+2019-09-05        574
+2019-09-06        549
+2019-09-07        362
+2019-09-09        572
+2019-09-10        705
+
+8 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+

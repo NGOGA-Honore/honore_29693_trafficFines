@@ -1,0 +1,90 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+   FINE_ID STATUS_NAME  STOP_DATE  UNIT_NAME                                     CHARGE_CODE     SEVERITY    TOTAL_DUE AMOUNT_PAID    BALANCE
+---------- ------------ ---------- --------------------------------------------- --------------- ---------- ---------- ----------- ----------
+         1 Partly paid  2019-09-11 4th District, Wheaton                         21-706(a)       SERIOUS         50000       20000      30000
+         2 Paid         2019-09-11 2nd District, Bethesda                        21-402(a)       MODERATE        25000       25000          0
+         3 Paid         2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1        MODERATE        25000       25000          0
+                                   ge
+
+         4 Paid         2019-09-11 1st District, Rockville                       21-801.1        MODERATE        25000       25000          0
+         5 Issued       2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1        MODERATE        25000           0      25000
+                                   ge
+
+         6 Issued       2019-09-11 1st District, Rockville                       21-801.1        MODERATE        25000           0      25000
+         7 Paid         2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1        MODERATE        25000       25000          0
+                                   ge
+
+         8 Partly paid  2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1        MODERATE        25000       10000      15000
+                                   ge
+
+         9 Paid         2019-09-11 6th District, Gaithersburg / Montgomery Villa 22-406(i1)      MINOR           10000       10000          0
+                                   ge
+
+        10 Partly paid  2019-09-11 6th District, Gaithersburg / Montgomery Villa 21-801.1        MODERATE        25000       10000      15000
+                                   ge
+
+
+10 rows selected.
+
+
+SEVERITY   STATUS_COD      FINES  TOTAL_DUE TOTAL_PAID TOTAL_OUTSTANDING
+---------- ---------- ---------- ---------- ---------- -----------------
+MINOR      ISSUED             54     540000          0            540000
+MINOR      OVERDUE            94    1880000     140000           1740000
+MINOR      PAID              306    3060000    3060000                 0
+MINOR      PARTPAID           33     330000     132000            198000
+MODERATE   ISSUED             68    1700000          0           1700000
+MODERATE   OVERDUE            85    2975000     350000           2625000
+MODERATE   PAID              405   10125000   10125000                 0
+MODERATE   PARTPAID           61    1525000     610000            915000
+SERIOUS    ISSUED             81    4050000          0           4050000
+SERIOUS    OVERDUE           101    6060000     940000           5120000
+SERIOUS    PAID              422   21100000   21100000                 0
+SERIOUS    PARTPAID           77    3850000    1540000           2310000
+
+12 rows selected.
+
+
+STOP_DATE  UNIT_NAME                                          STOPS VIOLATIONS  CITATIONS
+---------- --------------------------------------------- ---------- ---------- ----------
+2019-09-10 2nd District, Bethesda                               106        166         57
+2019-09-10 5th District, Germantown                              79        106         46
+2019-09-10 4th District, Wheaton                                 94        163         44
+2019-09-10 6th District, Gaithersburg / Montgomery Villa         47         97         41
+           ge
+
+2019-09-10 3rd District, Silver Spring                           72        108         26
+2019-09-10 1st District, Rockville                               39         53         10
+2019-09-10 Headquarters and Special Operations                   11         12          0
+
+7 rows selected.
+
+
+STATUS_COD OPEN_FINES OPEN_BALANCE
+---------- ---------- ------------
+ISSUED            203      6290000
+PARTPAID          171      3423000
+OVERDUE           280      9485000
+
+3 rows selected.
+
+
+CHANNEL_CO CHANNEL_NAME     I
+---------- ---------------- -
+MOMO       Mobile money     Y
+CARD       Bank card        Y
+BANK       Bank deposit     Y
+
+3 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:11
+
+1 row selected.
+

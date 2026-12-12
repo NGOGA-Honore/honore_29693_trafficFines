@@ -1,0 +1,63 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+TXN_A inserted 200 payments
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+TRACE_FILE
+------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\APP\JASON\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_18240_TXN_A_29693.trc
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+TXN_B inserted 200 payments
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+TRACE_FILE
+------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\APP\JASON\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_18240_TXN_B_29693.trc
+
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:39:01
+

@@ -1,0 +1,44 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+   FINE_ID STOP_DATE  UNIT_NAME                                     MAKE         MODEL        CHARGE_CODE        BALANCE
+---------- ---------- --------------------------------------------- ------------ ------------ --------------- ----------
+       991 2019-09-05 6th District, Gaithersburg / Montgomery Villa KIA          OPTIMA       13-401(h)            60000
+                      ge
+
+       992 2019-09-05 3rd District, Silver Spring                   TOYOTA       CAMRY        16-303(h)            60000
+      1007 2019-09-05 1st District, Rockville                       LINCOLN      NAVIGATOR    13-401(h)            60000
+      1015 2019-09-05 2nd District, Bethesda                        NISSAN       ALTIMA       13-401(h)            60000
+      1036 2019-09-05 4th District, Wheaton                         CADILLAC     ATS          16-303(c)            60000
+      1146 2019-09-04 5th District, Germantown                      NISSAN       ALTIMA       16-303(c)            60000
+      1148 2019-09-04 3rd District, Silver Spring                   SUBARU       LEGACY       16-101(a1)           60000
+      1155 2019-09-04 5th District, Germantown                      SUZUKI       GSXR1000     16-303(c)            60000
+      1156 2019-09-04 5th District, Germantown                      SUZUKI       GSXR1000     16-101(a1)           60000
+      1172 2019-09-04 5th District, Germantown                      NISSAN       ALTIMA       16-303(h)            60000
+      1182 2019-09-04 5th District, Germantown                      CHEVY        COBALT       17-107(a1)           60000
+      1186 2019-09-04 5th District, Germantown                      CHEVY        COBALT       13-401(h)            60000
+      1198 2019-09-04 5th District, Germantown                      CHRY         TOWN&COUNTRY 16-101(a1)           60000
+      1201 2019-09-04 5th District, Germantown                      CHRY         TOWN&COUNTRY 16-303(c)            60000
+      1211 2019-09-04 5th District, Germantown                      SUBA         4S           16-303(h)            60000
+
+15 rows selected.
+
+
+CHANNEL_CO CHANNEL_NAME                             I   PAYMENTS
+---------- ---------------------------------------- - ----------
+MOMO       Mobile money                             Y        552
+CARD       Bank card                                Y        545
+BANK       Bank deposit                             Y        498
+CASH       Cash at office                           N          0
+
+4 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+

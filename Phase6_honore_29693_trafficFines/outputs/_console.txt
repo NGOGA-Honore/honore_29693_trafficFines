@@ -1,0 +1,918 @@
+﻿
+Session altered.
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2026-12-25 FRI
+Christmas Day
+
+2026-12-26 SAT
+Boxing Day
+
+2027-01-01 FRI
+New Year's Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-01-02 SAT
+New Year (holiday by Presidential Order)
+
+2027-02-01 MON
+Heroes' Day
+
+2027-03-09 TUE
+Eid ul-Fitr (date depends on the moon)
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-03-26 FRI
+Good Friday
+
+2027-03-29 MON
+Easter Monday
+
+2027-04-07 WED
+Genocide against the Tutsi Memorial Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-05-01 SAT
+Labour Day
+
+2027-05-16 SUN
+Eid al-Adha (date depends on the moon)
+
+2027-07-01 THU
+Independence Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-07-04 SUN
+Liberation Day
+
+2027-07-05 MON
+Liberation Day (in lieu)
+
+2027-08-06 FRI
+Umuganura Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-08-15 SUN
+Assumption Day
+
+2027-08-16 MON
+Assumption Day (in lieu)
+
+2027-12-25 SAT
+Christmas Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-12-26 SUN
+Boxing Day
+
+
+19 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:55
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Package created.
+
+
+Package body created.
+
+No errors.
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:55
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:55
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Procedure created.
+
+No errors.
+
+Procedure created.
+
+No errors.
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:55
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+TRG_DRIVER_DML_RULE
+BEFORE STATEMENT
+INSERT OR UPDATE OR DELETE
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+DRIVER
+ENABLED
+
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+TRG_HOLIDAYS_ROW
+BEFORE EACH ROW
+INSERT OR UPDATE
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+HOLIDAYS
+ENABLED
+
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+TRG_STOP_DML_RULE
+BEFORE STATEMENT
+INSERT OR UPDATE OR DELETE
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+STOP
+ENABLED
+
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+TRG_VEHICLE_DML_RULE
+BEFORE STATEMENT
+INSERT OR UPDATE OR DELETE
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+VEHICLE
+ENABLED
+
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+TRG_VIOLATION_DML_RULE
+BEFORE STATEMENT
+INSERT OR UPDATE OR DELETE
+
+TRIGGER_NAME
+--------------------------------------------------------------------------------
+TRIGGER_TYPE
+----------------
+TRIGGERING_EVENT
+--------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------
+STATUS
+--------
+VIOLATION
+ENABLED
+
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:56
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Trigger created.
+
+No errors.
+
+Trigger created.
+
+No errors.
+
+TRIGGER_NAME		   TRIGGER_TYPE     TRIGGERING_EVENT
+-------------------------- ---------------- ----------------------------
+TABLE_NAME   STATUS
+------------ --------
+TRG_DRIVER_DML_RULE	   BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+DRIVER	     ENABLED
+
+TRG_FINE_COMPOUND	   COMPOUND	    INSERT OR UPDATE OR DELETE
+FINE	     ENABLED
+
+TRG_HOLIDAYS_ROW	   BEFORE EACH ROW  INSERT OR UPDATE
+HOLIDAYS     ENABLED
+
+
+TRIGGER_NAME		   TRIGGER_TYPE     TRIGGERING_EVENT
+-------------------------- ---------------- ----------------------------
+TABLE_NAME   STATUS
+------------ --------
+TRG_PAYMENT_COMPOUND	   COMPOUND	    INSERT OR UPDATE OR DELETE
+PAYMENT      ENABLED
+
+TRG_STOP_DML_RULE	   BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+STOP	     ENABLED
+
+TRG_VEHICLE_DML_RULE	   BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+VEHICLE      ENABLED
+
+
+TRIGGER_NAME		   TRIGGER_TYPE     TRIGGERING_EVENT
+-------------------------- ---------------- ----------------------------
+TABLE_NAME   STATUS
+------------ --------
+TRG_VIOLATION_DML_RULE	   BEFORE STATEMENT INSERT OR UPDATE OR DELETE
+VIOLATION    ENABLED
+
+
+7 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:56
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Function created.
+
+No errors.
+
+Function created.
+
+No errors.
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Role created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+GRANTEE 	     TABLE_NAME 		PRIVILEGE
+-------------------- -------------------------- ----------
+TRAFFIC_CLERK_ROLE   FN_COUNT_FINES_BY_STATUS	EXECUTE
+TRAFFIC_CLERK_ROLE   PKG_FINE_SERVICE		EXECUTE
+TRAFFIC_CLERK_ROLE   VW_FINE_DETAILS		SELECT
+TRAFFIC_CLERK_ROLE   VW_OPEN_FINES		SELECT
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:57
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Session altered.
+
+
+DAY_CHECKED	 RESULT
+---------------- --------------------------------------------------------------------------------------------------------------
+2026-12-09 WED	 it is a weekday (Wednesday 2026-12-09)
+2026-12-12 SAT	 ALLOWED
+2026-12-13 SUN	 ALLOWED
+2026-12-25 FRI	 it is a weekday (Friday 2026-12-25)
+2026-12-26 SAT	 it is a public holiday (Boxing Day, Saturday 2026-12-26)
+2027-01-02 SAT	 it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01-02)
+2027-01-03 SUN	 ALLOWED
+
+7 rows selected.
+
+
+REAL_TODAY		RESULT
+----------------------- --------------------------------------------------------------------------------------------------------------
+2026-12-09 WED		it is a weekday (Wednesday 2026-12-09)
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO payment (fine_id, channel_code, amount) VALUES (5, 'MOMO', 1000)
+            *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on PAYMENT is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_PAYMENT_COMPOUND", line 15
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_PAYMENT_COMPOUND'
+
+
+UPDATE fine SET status_code = status_code WHERE fine_id = 5
+       *
+ERROR at line 1:
+ORA-20100: DENIED: UPDATE on FINE is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_FINE_COMPOUND", line 14
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_FINE_COMPOUND'
+
+
+DELETE FROM stop WHERE stop_id = -1
+            *
+ERROR at line 1:
+ORA-20100: DENIED: DELETE on STOP is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_STOP_DML_RULE", line 2
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_STOP_DML_RULE'
+
+
+INSERT INTO driver (driver_state, license_state) VALUES ('MD', 'MD')
+            *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on DRIVER is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_DRIVER_DML_RULE", line 2
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_DRIVER_DML_RULE'
+
+
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+Saturday payment 1602 on fine 5 accepted, balance 24000
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO driver (driver_state, license_state) VALUES ('MD', 'MD')
+*
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on DRIVER is not allowed because it is a public holiday (Boxing Day, Saturday 2026-12-26). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_DRIVER_DML_RULE", line 2
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_DRIVER_DML_RULE'
+
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO payment (fine_id, channel_code, amount) VALUES (5, 'MOMO', 1000)
+            *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on PAYMENT is not allowed because it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01-02). Changes are allowed only on Saturday or Sunday when it is not a public
+holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_PAYMENT_COMPOUND", line 15
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_PAYMENT_COMPOUND'
+
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO payment (fine_id, channel_code, amount)
+            *
+ERROR at line 1:
+ORA-20009: DENIED: fine 509 would be overpaid (25001 paid, 25000 due).
+ORA-06512: at "HONORE_ADMIN.TRG_PAYMENT_COMPOUND", line 47
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_PAYMENT_COMPOUND'
+
+
+UPDATE fine SET amount = amount + 1 WHERE status_code = 'PAID' AND ROWNUM = 1
+       *
+ERROR at line 1:
+ORA-20008: DENIED: fine 505 is already paid; its amount cannot change.
+ORA-06512: at "HONORE_ADMIN.TRG_FINE_COMPOUND", line 22
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_FINE_COMPOUND'
+
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+  AUDIT_ID CHANGED_AT	       DB_USER	      TABLE_NAME OPERATI RESULT  MESSAGE
+---------- ------------------- -------------- ---------- ------- ------- -----------------------------------------------------------------------------------------------
+	 1 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 2 2026-12-09 10:38:57 HONORE_ADMIN   FINE	 UPDATE  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 3 2026-12-09 10:38:57 HONORE_ADMIN   STOP	 DELETE  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 4 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER	 INSERT  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 5 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER	 INSERT  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+	 6 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+	 8 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 UPDATE  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+	10 2026-12-09 10:38:57 HONORE_ADMIN   FINE	 UPDATE  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+	12 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER	 INSERT  DENIED  Denied: it is a public holiday (Boxing Day, Saturday 2026-12-26) [test date 2026-12-26]
+	13 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  DENIED  Denied: it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01-02)
+									 [test date 2027-01-02]
+
+	14 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+	15 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  DENIED  Denied: payments 25001 exceed fine total 25000
+	16 2026-12-09 10:38:57 HONORE_ADMIN   FINE	 UPDATE  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+
+13 rows selected.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:57
+
+Unsafe SQL built: SELECT COUNT(*) FROM fine WHERE status_code = 'NOSUCH' OR '1'='1'
+Unsafe result (injection worked): 1787 fines
+
+PL/SQL procedure successfully completed.
+
+SELECT fn_count_fines_by_status('NOSUCH'' OR ''1''=''1') AS safe_result FROM dual
+       *
+ERROR at line 1:
+ORA-20015: Invalid status value.
+ORA-06512: at "HONORE_ADMIN.FN_COUNT_FINES_BY_STATUS", line 8
+
+
+
+SAFE_RESULT_SHORT
+-----------------
+		0
+
+
+PAID_FINES
+----------
+      1133
+
+
+ FINE_ROWS
+----------
+      1787
+
+SELECT fn_count_rows('fine WHERE 1=1 UNION SELECT COUNT(*) FROM dba_users') AS injected FROM dual
+       *
+ERROR at line 1:
+ORA-20017: Rejected: "fine WHERE 1=1 UNION SELECT COUNT(*) FROM dba_users" is not a valid table name.
+ORA-06512: at "HONORE_ADMIN.FN_COUNT_ROWS", line 18
+
+
+SELECT fn_count_rows('dba_users') AS not_whitelisted FROM dual
+       *
+ERROR at line 1:
+ORA-20016: Table dba_users is not allowed.
+ORA-06512: at "HONORE_ADMIN.FN_COUNT_ROWS", line 11
+
+
+USER is "HONORE_CLERK"
+SELECT COUNT(*) FROM honore_admin.fine
+                                  *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+INSERT INTO honore_admin.payment (fine_id, channel_code, amount) VALUES (5, 'MOMO', 1000)
+                         *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+DELETE FROM honore_admin.audit_log
+                         *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+BEGIN honore_admin.pkg_rule_clock.set_test_date(DATE '2026-12-12'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'HONORE_ADMIN.PKG_RULE_CLOCK' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+CREATE TABLE my_table (x NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+
+OPEN_FINES
+----------
+       654
+
+ERROR: DENIED: INSERT on PAYMENT is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+
+PL/SQL procedure successfully completed.
+
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+Warning: You are no longer connected to ORACLE.
+USER is "HONORE_ADMIN"
+
+  AUDIT_ID CHANGED_AT	       DB_USER	      TABLE_NAME OPERATI RESULT  MESSAGE
+---------- ------------------- -------------- ---------- ------- ------- --------------------------------------------------------------------------------------------------------------
+	17 2026-12-09 10:38:57 HONORE_CLERK   PAYMENT	 INSERT  DENIED  Denied: it is a weekday (Wednesday 2026-12-09)
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:59
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+Session altered.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+TXN_A inserted 200 payments
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+TRACE_FILE
+------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\APP\JASON\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_18240_TXN_A_29693.trc
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+TXN_B inserted 200 payments
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+TRACE_FILE
+------------------------------------------------------------------------------------------------------------------------------------------------------
+C:\APP\JASON\PRODUCT\21C\diag\rdbms\xe\xe\trace\xe_ora_18240_TXN_B_29693.trc
+
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:39:01
+
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+  AUDIT_ID CHANGED_AT	       DB_USER	      TABLE_NAME OPERATI RESULT  MESSAGE
+---------- ------------------- -------------- ---------- ------- ------- ------------------------------------------------------------------------------------------
+       618 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       617 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       616 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       615 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       614 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       613 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       612 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       611 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       610 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       609 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       608 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       607 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       606 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       605 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       604 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       603 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       602 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       601 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       600 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       599 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       598 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       597 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       596 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       595 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       594 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       593 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       592 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       591 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       590 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+       589 2026-12-09 10:39:01 HONORE_ADMIN   PAYMENT	 INSERT  ALLOWED Row changed
+
+30 rows selected.
+
+
+  AUDIT_ID CHANGED_AT	       DB_USER	      TABLE_NAME OPERATI MESSAGE
+---------- ------------------- -------------- ---------- ------- ------------------------------------------------------------------------------------------
+	 1 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 2 2026-12-09 10:38:57 HONORE_ADMIN   FINE	 UPDATE  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 3 2026-12-09 10:38:57 HONORE_ADMIN   STOP	 DELETE  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	 4 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER	 INSERT  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+	12 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER	 INSERT  Denied: it is a public holiday (Boxing Day, Saturday 2026-12-26) [test date 2026-12-26]
+	13 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  Denied: it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01
+								 -02) [test date 2027-01-02]
+
+	15 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT	 INSERT  Denied: payments 25001 exceed fine total 25000
+	17 2026-12-09 10:38:57 HONORE_CLERK   PAYMENT	 INSERT  Denied: it is a weekday (Wednesday 2026-12-09)
+
+8 rows selected.
+
+
+DB_USER        TABLE_NAME RESULT    ATTEMPTS
+-------------- ---------- ------- ----------
+HONORE_ADMIN   DRIVER	  ALLOWED	   1
+HONORE_ADMIN   DRIVER	  DENIED	   2
+HONORE_ADMIN   FINE	  ALLOWED	   2
+HONORE_ADMIN   FINE	  DENIED	   1
+HONORE_ADMIN   PAYMENT	  ALLOWED	 204
+HONORE_ADMIN   PAYMENT	  DENIED	   3
+HONORE_ADMIN   STOP	  DENIED	   1
+HONORE_CLERK   PAYMENT	  DENIED	   1
+
+8 rows selected.
+
+
+  AUDIT_ID TABLE_NAME OPERATI RECORD_ID 			       OLD_VALUE				NEW_VALUE
+---------- ---------- ------- ---------------------------------------- ---------------------------------------- ----------------------------------------
+       618 PAYMENT    INSERT  2003										fine=966 amount=1000 channel=MOMO
+       617 PAYMENT    INSERT  2002										fine=958 amount=1000 channel=MOMO
+       616 PAYMENT    INSERT  2001										fine=957 amount=1000 channel=MOMO
+       615 PAYMENT    INSERT  2000										fine=956 amount=1000 channel=MOMO
+       614 PAYMENT    INSERT  1999										fine=935 amount=1000 channel=MOMO
+       613 PAYMENT    INSERT  1998										fine=933 amount=1000 channel=MOMO
+       612 PAYMENT    INSERT  1997										fine=932 amount=1000 channel=MOMO
+       611 PAYMENT    INSERT  1996										fine=928 amount=1000 channel=MOMO
+       610 PAYMENT    INSERT  1995										fine=927 amount=1000 channel=MOMO
+       609 PAYMENT    INSERT  1994										fine=922 amount=1000 channel=MOMO
+       608 PAYMENT    INSERT  1993										fine=921 amount=1000 channel=MOMO
+       607 PAYMENT    INSERT  1992										fine=920 amount=1000 channel=MOMO
+       606 PAYMENT    INSERT  1991										fine=919 amount=1000 channel=MOMO
+       605 PAYMENT    INSERT  1990										fine=918 amount=1000 channel=MOMO
+       604 PAYMENT    INSERT  1989										fine=908 amount=1000 channel=MOMO
+       603 PAYMENT    INSERT  1988										fine=907 amount=1000 channel=MOMO
+       602 PAYMENT    INSERT  1987										fine=905 amount=1000 channel=MOMO
+       601 PAYMENT    INSERT  1986										fine=904 amount=1000 channel=MOMO
+       600 PAYMENT    INSERT  1985										fine=903 amount=1000 channel=MOMO
+       599 PAYMENT    INSERT  1984										fine=899 amount=1000 channel=MOMO
+
+20 rows selected.
+
+
+HOLIDAY 		HOLIDAY_NAME
+----------------------- --------------------------------------------------------------------------------
+2026-12-25 FRI		Christmas Day
+2026-12-26 SAT		Boxing Day
+2027-01-01 FRI		New Year's Day
+2027-01-02 SAT		New Year (holiday by Presidential Order)
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:39:01
+

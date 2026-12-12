@@ -1,0 +1,118 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+TEST_ OBJECT_NAME                          TEST_TY INPUT_TEXT                             EXPECTED                       ACTUAL                                        RESU
+----- ------------------------------------ ------- -------------------------------------- ------------------------------ --------------------------------------------- ----
+F01   fn_get_param                         NORMAL  due_days                               30                             30                                            PASS
+F02   fn_get_param                         EDGE    '  DUE_DAYS ' (case, spaces)           30                             30                                            PASS
+F03   fn_get_param                         INVALID no_such_rule                           ERROR -20001                   ERROR -20001                                  PASS
+F04   fn_fine_balance                      NORMAL  open fine 5                            25000                          25000                                         PASS
+F05   fn_fine_balance                      EDGE    paid fine 2                            0                              0                                             PASS
+F06   fn_fine_balance                      INVALID fine -1                                ERROR -20002                   ERROR -20002                                  PASS
+F07   fn_calc_late_surcharge               NORMAL  open fine, due+1                       10000                          10000                                         PASS
+F08   fn_calc_late_surcharge               EDGE    open fine, ON the due date             0                              0                                             PASS
+F09   fn_calc_late_surcharge               EDGE    paid fine, 1 year late                 0                              0                                             PASS
+F10   fn_calc_late_surcharge               INVALID as-of date NULL                        ERROR -20013                   ERROR -20013                                  PASS
+F11   fn_is_repeat_offender                NORMAL  driver 1084 (most citations)           Y                              Y                                             PASS
+F12   fn_is_repeat_offender                NORMAL  driver 5 (1 citation)                  N                              N                                             PASS
+F13   fn_is_repeat_offender                EDGE    driver 1084, date 2021 (outside window N                              N                                             PASS
+                                                   )
+
+F14   fn_is_repeat_offender                INVALID driver -5                              ERROR -20011                   ERROR -20011                                  PASS
+F15   fn_channel_is_active                 NORMAL  MOMO                                   Y                              Y                                             PASS
+F16   fn_channel_is_active                 EDGE    ' momo ' (lower case, spaces)          Y                              Y                                             PASS
+F17   fn_channel_is_active                 EDGE    CASH (closed channel)                  N                              N                                             PASS
+F18   fn_channel_is_active                 INVALID BITCOIN                                ERROR -20007                   ERROR -20007                                  PASS
+K01   pkg_fine_service.pay_fine            INVALID overpayment by 1 RWF                   ERROR Overpayment refused      ERROR Overpayment refused: the balance of fin PASS
+                                                                                                                         e 5 is 25000 RWF, the amount was 25001 RWF.
+
+K02   pkg_fine_service.pay_fine            INVALID unknown channel                        ERROR Payment channel "BITCOIN ERROR Payment channel "BITCOIN" does not exis PASS
+                                                                                          " does not exist               t.
+
+K03   pkg_fine_service.pay_fine            TXN     fine after 2 failed payments           0                              0                                             PASS
+K04   pkg_fine_service.fine_summary        NORMAL  fine 5                                 Fine 5 | Issued                Fine 5 | Issued | 21-801.1 (MODERATE) | due 2 PASS
+                                                                                                                         019-10-11 | balance 25000 RWF
+
+K05   pkg_fine_service.fine_summary        INVALID fine -1                                Fine -1 does not exist         Fine -1 does not exist.                       PASS
+K06   pkg_fine_service.issue_fines_for_sto EDGE    stop already fined                     ERROR -20005                   ERROR -20005                                  PASS
+      p
+
+K07   pkg_fine_service.issue_fines_for_sto INVALID stop -1                                ERROR -20012                   ERROR -20012                                  PASS
+      p
+
+K08   pkg_fine_service.e_overpayment       INVALID catch the error by name                caught e_overpayment           caught e_overpayment                          PASS
+K09   pkg_fine_service.pay_fine            NORMAL  fine 5, 2000 MOMO                      OK Payment                     OK Payment 1600 recorded. Balance left: 23000 PASS
+                                                                                                                          RWF.
+
+P01   prc_issue_fine                       NORMAL  citation 5116, 2019-09-10              2019-10-10 ISSUED              2019-10-10 ISSUED                             PASS
+P02   prc_issue_fine                       EDGE    violation already fined                ERROR -20005                   ERROR -20005                                  PASS
+P03   prc_issue_fine                       INVALID a WARNING violation                    ERROR -20004                   ERROR -20004                                  PASS
+P04   prc_issue_fine                       INVALID violation -1                           ERROR -20003                   ERROR -20003                                  PASS
+P05   prc_record_payment                   NORMAL  fine 5, 1000 MOMO                      24000                          24000                                         PASS
+P06   prc_record_payment                   NORMAL  status after part payment              PARTPAID                       PARTPAID                                      PASS
+P07   prc_record_payment                   EDGE    pay exactly the balance                0 PAID                         0 PAID                                        PASS
+P08   prc_record_payment                   INVALID pay a PAID fine                        ERROR -20008                   ERROR -20008                                  PASS
+P09   prc_record_payment                   INVALID overpayment 999999                     ERROR -20009                   ERROR -20009                                  PASS
+P10   prc_record_payment                   INVALID amount 0                               ERROR -20006                   ERROR -20006                                  PASS
+P11   prc_record_payment                   INVALID closed channel CASH                    ERROR -20007                   ERROR -20007                                  PASS
+P12   prc_record_payment                   INVALID fine -1                                ERROR -20002                   ERROR -20002                                  PASS
+P13   prc_reverse_payment                  NORMAL  reverse the last payment               24000 PARTPAID                 24000 PARTPAID                                PASS
+P14   prc_reverse_payment                  INVALID payment -1                             ERROR -20010                   ERROR -20010                                  PASS
+P15   prc_apply_late_surcharges            NORMAL  as of 2019-10-20, counter starts at 5  380                            380                                           PASS
+P16   prc_apply_late_surcharges            EDGE    run twice: nothing left to update      0                              0                                             PASS
+P17   prc_apply_late_surcharges            INVALID as-of NULL                             ERROR -20013                   ERROR -20013                                  PASS
+P18   prc_driver_account                   NORMAL  driver 7 (has open fines)              1 50000                        1 50000                                       PASS
+P19   prc_driver_account                   INVALID driver -1                              ERROR -20011                   ERROR -20011                                  PASS
+T01   transaction: 2 payments, 2nd fails   TXN     payments before 1595, fine total befor 1595 37997000                  1595 37997000                                 PASS
+                                                   e 37997000
+
+T02   transaction: issue_fines_for_stop al TXN     stop 974, 1st fine OK then duplicate   1786                           1786                                          PASS
+      l-or-nothing
+
+
+48 rows selected.
+
+
+RESU      TESTS
+---- ----------
+PASS         48
+
+
+TEST_TY      TESTS
+------- ----------
+EDGE            11
+INVALID         20
+NORMAL          14
+TXN              3
+
+
+OBJECT_TYPE             OBJECT_NAME                    STATUS
+----------------------- ------------------------------ -------
+FUNCTION                FN_CALC_LATE_SURCHARGE         VALID
+FUNCTION                FN_CHANNEL_IS_ACTIVE           VALID
+FUNCTION                FN_FINE_BALANCE                VALID
+FUNCTION                FN_GET_PARAM                   VALID
+FUNCTION                FN_IS_REPEAT_OFFENDER          VALID
+PACKAGE                 PKG_FINE_SERVICE               VALID
+PACKAGE BODY            PKG_FINE_SERVICE               VALID
+PROCEDURE               PRC_APPLY_LATE_SURCHARGES      VALID
+PROCEDURE               PRC_DRIVER_ACCOUNT             VALID
+PROCEDURE               PRC_ISSUE_FINE                 VALID
+PROCEDURE               PRC_RECORD_PAYMENT             VALID
+PROCEDURE               PRC_RECORD_TEST                VALID
+PROCEDURE               PRC_REVERSE_PAYMENT            VALID
+
+13 rows selected.
+
+
+COMPILE_ERRORS
+--------------
+             0
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+

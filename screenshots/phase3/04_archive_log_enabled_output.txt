@@ -1,0 +1,98 @@
+SQL> -- Phase III Task 4: enable ARCHIVELOG mode (CDB XE, local Oracle 21c XE)
+SQL> SELECT name, log_mode FROM v$database;
+
+NAME      LOG_MODE
+--------- ------------
+XE        NOARCHIVELOG
+
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 XEPDB1                         READ WRITE NO
+         4 HO_PDB_29693                   READ WRITE NO
+         5 YOUR_PDB_NAME                  MOUNTED
+         6 WED_29693_HONORE_TRAFFIC_DB    READ WRITE NO
+SQL> ARCHIVE LOG LIST
+Database log mode              No Archive Mode
+Automatic archival             Disabled
+Archive destination            C:\app\jason\product\21c\homes\OraDB21Home1\RDBMS
+Oldest online log sequence     44
+Current log sequence           46
+SQL> SHOW PARAMETER db_recovery_file_dest
+
+NAME                                 TYPE        VALUE
+------------------------------------ ----------- ------------------------------
+db_recovery_file_dest                string
+db_recovery_file_dest_size           big integer 0
+SQL> SHUTDOWN IMMEDIATE
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+SQL> STARTUP MOUNT
+ORACLE instance started.
+
+Total System Global Area 1610610072 bytes
+Fixed Size                  9856408 bytes
+Variable Size             989855744 bytes
+Database Buffers          603979776 bytes
+Redo Buffers                6918144 bytes
+Database mounted.
+SQL> ALTER DATABASE ARCHIVELOG;
+
+Database altered.
+
+SQL> ALTER DATABASE OPEN;
+
+Database altered.
+
+SQL> SHOW PDBS
+
+    CON_ID CON_NAME                       OPEN MODE  RESTRICTED
+---------- ------------------------------ ---------- ----------
+         2 PDB$SEED                       READ ONLY  NO
+         3 XEPDB1                         READ WRITE NO
+         4 HO_PDB_29693                   READ WRITE NO
+         5 YOUR_PDB_NAME                  MOUNTED
+         6 WED_29693_HONORE_TRAFFIC_DB    READ WRITE NO
+SQL> SPOOL OFF
+
+NAME      LOG_MODE
+--------- ------------
+XE        ARCHIVELOG
+
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            C:\app\jason\product\21c\homes\OraDB21Home1\RDBMS
+Oldest online log sequence     44
+Next log sequence to archive   46
+Current log sequence           46
+
+System altered.
+
+
+  COUNT(*)
+----------
+         0
+
+
+RUN_AT
+-------------------
+2026-12-12 19:01:54
+
+
+  COUNT(*)
+----------
+         1
+
+
+ SEQUENCE# NAME                                                                             COMPLETED
+---------- -------------------------------------------------------------------------------- -------------------
+        46 C:\APP\JASON\PRODUCT\21C\HOMES\ORADB21HOME1\RDBMS\ARC0000000046_1244463908.0001  2026-12-12 19:01:54
+
+
+RUN_AT
+-------------------
+2026-12-12 19:03:00
+

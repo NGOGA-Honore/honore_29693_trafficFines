@@ -1,0 +1,39 @@
+
+PDB_NAME                             CONNECTED_USER   RUN_AT
+------------------------------------ ---------------- ----------------------------------------
+WED_29693_HONORE_TRAFFIC_DB          SYS              2026-12-12 19:03:55 +02:00
+
+
+NAME                                 OPEN_MODE    RES
+------------------------------------ ------------ ---
+WED_29693_HONORE_TRAFFIC_DB          READ WRITE   NO
+
+
+USERNAME        DEFAULT_TABLESPACE   TEMPORARY_TABLESPACE
+--------------- -------------------- --------------------
+HONORE_ADMIN    TRAFFIC_DATA         TRAFFIC_TEMP
+
+
+TABLESPACE_NAME                QUOTA
+------------------------------ ------------
+TRAFFIC_DATA                   UNLIMITED
+TRAFFIC_IDX                    UNLIMITED
+
+
+TABLESPACE_NAME  FILE_TYPE FILE_NAME                                                       SIZE_MB AUT    NEXT_MB     MAX_MB
+---------------- --------- ------------------------------------------------------------ ---------- --- ---------- ----------
+TRAFFIC_DATA     DATAFILE  C:\APP\JASON\PRODUCT\21C\ORADATA\XE\WED_29693_HONORE_TRAFFIC        100 YES         10       1024
+                           _DB\TRAFFIC_DATA01.DBF
+
+TRAFFIC_IDX      DATAFILE  C:\APP\JASON\PRODUCT\21C\ORADATA\XE\WED_29693_HONORE_TRAFFIC         50 YES         10        500
+                           _DB\TRAFFIC_IDX01.DBF
+
+TRAFFIC_TEMP     TEMPFILE  C:\APP\JASON\PRODUCT\21C\ORADATA\XE\WED_29693_HONORE_TRAFFIC         50 YES         10        500
+                           _DB\TRAFFIC_TEMP01.DBF
+
+
+
+NAME                                 LOG_MODE
+------------------------------------ --------------
+XE                                   ARCHIVELOG
+

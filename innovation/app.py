@@ -4,9 +4,9 @@
 # Group      : wed
 # Project    : TrafficFineTrack
 # Phase VII  : innovation/app.py
-# Purpose    : Streamlit app (User interface option). A clerk finds a fine
-#              and records a payment. The app only READS views and CALLS
-#              pkg_fine_service.pay_fine. All business rules (amount,
+# Purpose    : Streamlit app (User interface option). A police officer
+#              issues a fine; a clerk finds a fine and records a payment. The app only READS views and CALLS
+#              PL/SQL (pkg_fine_service.pay_fine, prc_officer_issue_fine). All business rules (amount,
 #              channel, overpayment, weekday/holiday rule, audit log) stay
 #              in PL/SQL and triggers inside the PDB.
 # Run        : streamlit run app.py
@@ -78,8 +78,9 @@ if "conn" not in st.session_state:
             except oracledb.Error as e:
                 st.error("Connection refused: " + ora_message(e))
     st.title("TrafficFineTrack - fine payment desk")
-    st.info("Log in from the sidebar. Use the clerk account (honore_clerk) "
-            "for normal work. The admin account can also read the audit log.")
+    st.info("Log in from the sidebar. Police officer: honore_officer (issues "
+            "fines). Clerk: honore_clerk (records payments). Admin: "
+            "honore_admin (everything, including the audit log).")
     st.stop()
 
 info = session_info()
@@ -90,6 +91,13 @@ if st.sidebar.button("Disconnect"):
     st.rerun()
 
 is_admin = info.DB_USER == APP_SCHEMA
+# The role decides the pages. Oracle still checks every privilege itself.
+roles = set(query("SELECT role FROM session_roles").ROLE)
+is_officer = "TRAFFIC_OFFICER_ROLE" in roles
+is_clerk = "TRAFFIC_CLERK_ROLE" in roles
+role_name = ("Admin" if is_admin else "Police officer" if is_officer
+             else "Clerk" if is_clerk else "Other user")
+st.sidebar.info("Role: " + role_name)
 
 # Admin only: a test date for the weekday rule (pkg_rule_clock). The clerk
 # has no EXECUTE on pkg_rule_clock, so a clerk can never fake the date.
@@ -107,8 +115,14 @@ if is_admin:
             "pkg_rule_clock.today", datetime.datetime)
         st.caption("Rule date now: " + rule_day.strftime("%Y-%m-%d (%A)"))
 
-page = st.sidebar.radio("Page", ["Dashboard", "Find a fine", "Record a payment",
-                                 "Audit log"], key="page")
+pages = ["Dashboard", "Find a fine"]
+if is_admin or is_officer:
+    pages.append("Issue a fine")
+if is_admin or is_clerk:
+    pages.append("Record a payment")
+if is_admin:
+    pages.append("Audit log")
+page = st.sidebar.radio("Page", pages, key="page")
 
 st.caption(f"PDB {info.PDB_NAME} | user {info.DB_USER} | server time {info.SERVER_TIME}")
 
@@ -121,10 +135,10 @@ try:
     reason = st.session_state.conn.cursor().callfunc("fn_dml_restriction", str)
     if reason is None:
         st.success("Today changes are ALLOWED: it is a weekend and not a public "
-                   "holiday. Payments can be recorded.")
+                   "holiday. Fines and payments can be recorded.")
     else:
-        st.error("Today changes are BLOCKED: " + reason + ". Any payment will be "
-                 "refused by the trigger and written to the audit log as DENIED.")
+        st.error("Today changes are BLOCKED: " + reason + ". Any new fine or payment "
+                 "will be refused by the trigger and written to the audit log as DENIED.")
 except oracledb.Error as e:
     st.warning("Could not check today's rule: " + ora_message(e))
 
@@ -197,9 +211,70 @@ elif page == "Find a fine":
         st.write(f"{len(df)} row(s) found")
         st.dataframe(df, hide_index=True)
 
+# ------------------------------------------------------------
+# Page 3: Issue a fine (police officer and admin; calls PL/SQL)
+# ------------------------------------------------------------
+elif page == "Issue a fine":
+    st.title("Issue a fine")
+    st.write("The officer stops a vehicle and cites one charge. The app calls "
+             "**prc_officer_issue_fine**: it records the stop and the citation "
+             "and issues the fine through prc_issue_fine (amount from the fine "
+             "schedule, due date from the due_days rule), in one transaction.")
+    veh_text = st.text_input("Vehicle ID (plate number in the dataset)",
+                             placeholder="for example 2226")
+    veh = None
+    if veh_text:
+        vdf = query("SELECT vehicle_id, driver_id, driver_state, reg_state, make, "
+                    "model, color, model_year FROM vw_officer_vehicles "
+                    "WHERE TO_CHAR(vehicle_id) = :v", {"v": veh_text.strip()})
+        if vdf.empty:
+            st.error("No vehicle with this ID.")
+        else:
+            veh = vdf.iloc[0]
+            st.dataframe(vdf, hide_index=True)
+            rep = query("SELECT citations, open_fines, open_balance "
+                        "FROM vw_repeat_offenders WHERE driver_id = :d",
+                        {"d": int(veh.DRIVER_ID)})
+            if not rep.empty:
+                st.warning(f"Repeat offender: driver {int(veh.DRIVER_ID)} has "
+                           f"{int(rep.CITATIONS[0])} citations and "
+                           f"{int(rep.OPEN_FINES[0])} open fines "
+                           f"({int(rep.OPEN_BALANCE[0]):,} RWF unpaid).")
+    charges = query("SELECT charge_code, severity, base_fine, description "
+                    "FROM violation_type ORDER BY severity, charge_code")
+    units = query("SELECT unit_id, unit_name FROM agency_unit ORDER BY unit_id")
+    charge_label = {r.CHARGE_CODE: f"{r.CHARGE_CODE} | {r.SEVERITY} | "
+                    f"{int(r.BASE_FINE):,} RWF | {r.DESCRIPTION[:60]}"
+                    for r in charges.itertuples()}
+    unit_label = {r.UNIT_ID: r.UNIT_NAME for r in units.itertuples()}
+    with st.form("issue"):
+        charge = st.selectbox("Charge", list(charge_label),
+                              format_func=charge_label.get)
+        unit = st.selectbox("Police unit", list(unit_label),
+                            format_func=unit_label.get)
+        location = st.text_input("Location of the stop", placeholder="for example KN 3 Rd, Kigali")
+        submitted = st.form_submit_button("Issue fine", disabled=veh is None)
+    if submitted and veh is not None:
+        cur = st.session_state.conn.cursor()
+        p_stop, p_viol, p_fine, p_msg = (cur.var(int), cur.var(int),
+                                         cur.var(int), cur.var(str))
+        try:
+            cur.callproc("prc_officer_issue_fine",
+                         [int(veh.VEHICLE_ID), charge, int(unit), location,
+                          p_stop, p_viol, p_fine, p_msg])
+            st.success(p_msg.getvalue())
+            df = query("SELECT fine_id, status_code, charge_code, severity, "
+                       "stop_date, location_text, total_due, balance, due_date, "
+                       "driver_id FROM vw_fine_details WHERE fine_id = :f",
+                       {"f": p_fine.getvalue()})
+            st.write("New fine:")
+            st.dataframe(df, hide_index=True)
+        except oracledb.Error as e:
+            st.error(ora_message(e))
+
 
 # ------------------------------------------------------------
-# Page 3: Record a payment (calls PL/SQL)
+# Page 4: Record a payment (calls PL/SQL)
 # ------------------------------------------------------------
 elif page == "Record a payment":
     st.title("Record a payment")
@@ -234,7 +309,7 @@ elif page == "Record a payment":
 
 
 # ------------------------------------------------------------
-# Page 4: Audit log (admin only; the clerk is blocked by Oracle)
+# Page 5: Audit log (admin only; Oracle blocks the clerk and the officer)
 # ------------------------------------------------------------
 elif page == "Audit log":
     st.title("Audit log")

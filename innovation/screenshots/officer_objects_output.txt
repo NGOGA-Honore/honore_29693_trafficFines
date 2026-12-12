@@ -1,0 +1,88 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+View created.
+
+
+Procedure created.
+
+No errors.
+
+PL/SQL procedure successfully completed.
+
+
+PL/SQL procedure successfully completed.
+
+
+Role created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+Password for honore_officer: 
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+GRANTEE 	       TABLE_NAME		  PRIVILEGE
+---------------------- -------------------------- ----------
+TRAFFIC_OFFICER_ROLE   AGENCY_UNIT		  SELECT
+TRAFFIC_OFFICER_ROLE   FN_COUNT_FINES_BY_STATUS   EXECUTE
+TRAFFIC_OFFICER_ROLE   FN_DML_RESTRICTION	  EXECUTE
+TRAFFIC_OFFICER_ROLE   PRC_OFFICER_ISSUE_FINE	  EXECUTE
+TRAFFIC_OFFICER_ROLE   VIOLATION_TYPE		  SELECT
+TRAFFIC_OFFICER_ROLE   VW_FINE_DETAILS		  SELECT
+TRAFFIC_OFFICER_ROLE   VW_OFFICER_VEHICLES	  SELECT
+TRAFFIC_OFFICER_ROLE   VW_OPEN_FINES		  SELECT
+TRAFFIC_OFFICER_ROLE   VW_REPEAT_OFFENDERS	  SELECT
+
+9 rows selected.
+
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+OBJECT_TYPE		STATUS
+----------------------- -------
+PRC_OFFICER_ISSUE_FINE
+PROCEDURE		VALID
+
+VW_OFFICER_VEHICLES
+VIEW			VALID
+
+
+
+PDB_NAME		       DB_USER	       RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-13 00:37:16
+

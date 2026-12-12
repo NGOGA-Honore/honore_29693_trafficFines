@@ -23,7 +23,10 @@ SHOW CON_NAME
 -- If this fails with ORA-28003 (password too simple), the lab server enforces a password
 -- rule. Ask the instructor, or for this PDB only run:
 --   ALTER PROFILE DEFAULT LIMIT PASSWORD_VERIFY_FUNCTION NULL;
-CREATE USER honore_admin IDENTIFIED BY "honore";
+-- The password is typed when the script runs; it is not stored in GitHub.
+SET VERIFY OFF
+ACCEPT admin_password CHAR PROMPT 'Password for honore_admin: ' HIDE
+CREATE USER honore_admin IDENTIFIED BY "&&admin_password";
 
 -- The DBA role inside my PDB (not in the root).
 GRANT DBA TO honore_admin;
@@ -42,6 +45,6 @@ COLUMN granted_role FORMAT A15
 SELECT grantee, granted_role FROM dba_role_privs WHERE grantee = 'HONORE_ADMIN';
 
 -- To prove the connection (Task 2 screenshot), connect as the new user to the PDB:
---   sqlplus honore_admin/honore@//localhost:1521/wed_29693_honore_traffic_db
+--   sqlplus honore_admin/<your_password>@//localhost:1521/wed_29693_honore_traffic_db
 -- then run:  SHOW USER   and   SHOW CON_NAME
 -- 05_verify.sql also connects this way and prints the user, the PDB and the date.

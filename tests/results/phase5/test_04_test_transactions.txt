@@ -1,0 +1,16 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+Second payment failed: ORA-20009: Overpayment refused: the balance of fine 5 is 24000 RWF, the amount was 99999999 RWF.
+T01   PASS  transaction: 2 payments, 2nd fails | 1595 37997000
+issue_fines_for_stop failed: ORA-20005: Violation 3373 already has a fine.
+T02   PASS  transaction: issue_fines_for_stop all-or-nothing | 1786
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:37:59
+

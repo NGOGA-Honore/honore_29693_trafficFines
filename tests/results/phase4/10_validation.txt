@@ -1,0 +1,127 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+  RAW_ROWS CLEAN_ROWS VIOLATION_ROWS DISTINCT_STOPS  STOP_ROWS DISTINCT_CHARGES VIOLATION_TYPE_ROWS  CITATIONS  FINE_ROWS
+---------- ---------- -------------- -------------- ---------- ---------------- ------------------- ---------- ----------
+      5152       5137           5137           2925       2925              260                 260       1787       1787
+
+1 row selected.
+
+
+   STEP_NO ROWS_CHANGED
+---------- ------------
+        10           15
+
+1 row selected.
+
+
+CHECK_NAME                       ORPHANS
+----------------------------- ----------
+vehicle without driver                 0
+stop without vehicle                   0
+stop with unknown unit                 0
+violation without stop                 0
+violation without charge               0
+fine without violation                 0
+payment without fine                   0
+fine total <> sum of payments          0
+
+8 rows selected.
+
+
+STATUS   VALIDATED     CONSTRAINTS
+-------- ------------- -----------
+ENABLED  VALIDATED             109
+ENABLED  NOT VALIDATED           2
+
+2 rows selected.
+
+
+SYS_C_NAMES
+-----------
+          1
+
+1 row selected.
+
+
+STOP_DATE  STOP_ LOCATION_TEXT                  UNIT_NAME                    MAKE       CHARGE_CODE
+---------- ----- ------------------------------ ---------------------------- ---------- ---------------
+2019-09-11 09:06 GEORGIA AVE / CRYSTAL SPRINGS  4th District, Wheaton        TOYOTA     21-706(a)
+                 APARTMENTS
+
+2019-09-11 08:30 S/B OLD GEORGETOWN ROAD @ GREE 2nd District, Bethesda       JEEP       21-402(a)
+                 NTREE ROAD
+
+2019-09-11 07:42 E VILLAGE AVE E/B & BAY POINT  6th District, Gaithersburg / TOYOTA     21-801.1
+                 PL                              Montgomery Village
+
+2019-09-11 07:40 N/B I-270 @ MD 118 EXIT        1st District, Rockville      NISSAN     21-801.1
+2019-09-11 07:26 E VILLAGE AVE W/B & BAY POINT  6th District, Gaithersburg / SUBA       21-801.1
+                 PL                              Montgomery Village
+
+2019-09-11 07:18 W/B MD 200 @ BONIFANT RD UNDER 1st District, Rockville      HONDA      21-801.1
+                 PASS
+
+2019-09-11 07:17 E VILLAGE AVE E/B & BAY POINT  6th District, Gaithersburg / HONDA      21-801.1
+                 PL                              Montgomery Village
+
+2019-09-11 06:59 E VILLAGE AVE E/B & BAY POINT  6th District, Gaithersburg / TOYOTA     21-801.1
+                 PL                              Montgomery Village
+
+2019-09-11 06:44 E VILLAGE AVE W/B & BAY POINT  6th District, Gaithersburg / TOYOTA     22-406(i1)
+                 PL                              Montgomery Village
+
+2019-09-11 06:35 E VILLAGE AVE E/B & BAY POINT  6th District, Gaithersburg / TOYT       21-801.1
+                 PL                              Montgomery Village
+
+
+10 rows selected.
+
+
+VIOLATION_ VIOLATIONS
+---------- ----------
+WARNING          3167
+CITATION         1787
+ESERO             183
+
+3 rows selected.
+
+
+CHARGE_CODE     DESCRIPTION                                                   CITATIONS
+--------------- ------------------------------------------------------------ ----------
+21-801.1        EXCEEDING THE POSTED SPEED LIMIT OF 35 MPH                          220
+16-101(a1)      DRIVING MOTOR VEHICLE ON HIGHWAY WITHOUT REQUIRED LICENSE AN         96
+                D AUTHORIZATION
+
+16-303(c)       PERSON DRIVING MOTOR VEHICLE ON HIGHWAY OR PUBLIC USE PROPER         78
+                TY ON SUSPENDED LICENSE AND PRIVILEGE
+
+21-201(a1)      DRIVER FAILURE TO OBEY PROPERLY PLACED TRAFFIC CONTROL DEVIC         78
+                E INSTRUCTIONS
+
+16-112(c)       FAILURE OF INDIVIDUAL DRIVING ON HIGHWAY TO DISPLAY LICENSE          73
+                TO UNIFORMED POLICE ON DEMAND
+
+21-901.1(b)     NEGLIGENT DRIVING VEHICLE IN CARELESS AND IMPRUDENT MANNER E         58
+                NDANGERING PROPERTY, LIFE AND PERSON
+
+16-303(h)       DRIVING WHILE LIC. SUSP. UNDER 16-203, 16-206A2 FAIL TO ATTE         57
+                ND DIP, 17-106, 26-204/206, 27-103
+
+21-902(b1i)     DRIVING VEH. WHILE IMPAIRED BY ALCOHOL                               54
+21-902(a1i)     DRIVING VEHICLE WHILE UNDER THE INFLUENCE OF ALCOHOL                 54
+13-409(b)       FAILURE TO DISPLAY REGISTRATION CARD UPON DEMAND BY POLICE O         54
+                FFICER
+
+
+10 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:36:10
+
+1 row selected.
+

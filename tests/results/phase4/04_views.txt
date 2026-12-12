@@ -1,0 +1,37 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+VIEW_NAME                      R
+------------------------------ -
+VW_ACTIVE_CHANNELS             N
+VW_DAILY_UNIT_ACTIVITY         N
+VW_FINE_DETAILS                N
+VW_FINE_SUMMARY_BY_SEVERITY    N
+VW_OPEN_FINES                  Y
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER                                                                                                                          RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN                                                                                                                     2026-12-09 10:35:39
+
+

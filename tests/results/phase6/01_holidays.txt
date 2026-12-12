@@ -1,0 +1,167 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Table created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2026-12-25 FRI
+Christmas Day
+
+2026-12-26 SAT
+Boxing Day
+
+2027-01-01 FRI
+New Year's Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-01-02 SAT
+New Year (holiday by Presidential Order)
+
+2027-02-01 MON
+Heroes' Day
+
+2027-03-09 TUE
+Eid ul-Fitr (date depends on the moon)
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-03-26 FRI
+Good Friday
+
+2027-03-29 MON
+Easter Monday
+
+2027-04-07 WED
+Genocide against the Tutsi Memorial Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-05-01 SAT
+Labour Day
+
+2027-05-16 SUN
+Eid al-Adha (date depends on the moon)
+
+2027-07-01 THU
+Independence Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-07-04 SUN
+Liberation Day
+
+2027-07-05 MON
+Liberation Day (in lieu)
+
+2027-08-06 FRI
+Umuganura Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-08-15 SUN
+Assumption Day
+
+2027-08-16 MON
+Assumption Day (in lieu)
+
+2027-12-25 SAT
+Christmas Day
+
+
+HOLIDAY
+-----------------------
+HOLIDAY_NAME
+--------------------------------------------------------------------------------
+2027-12-26 SUN
+Boxing Day
+
+
+19 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:55
+

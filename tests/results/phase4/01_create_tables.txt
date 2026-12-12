@@ -1,0 +1,68 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+USER is "HONORE_ADMIN"
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+TABLE_NAME           TABLESPACE_NAME
+-------------------- ---------------
+AGENCY_UNIT          TRAFFIC_DATA
+AUDIT_LOG            TRAFFIC_DATA
+DRIVER               TRAFFIC_DATA
+FINE                 TRAFFIC_DATA
+FINE_STATUS          TRAFFIC_DATA
+PAYMENT              TRAFFIC_DATA
+PAYMENT_CHANNEL      TRAFFIC_DATA
+STOP                 TRAFFIC_DATA
+SYSTEM_PARAMETER     TRAFFIC_DATA
+VEHICLE              TRAFFIC_DATA
+VIOLATION            TRAFFIC_DATA
+VIOLATION_TYPE       TRAFFIC_DATA
+
+12 rows selected.
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER                                                                                                                          RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN                                                                                                                     2026-12-09 10:35:21
+
+

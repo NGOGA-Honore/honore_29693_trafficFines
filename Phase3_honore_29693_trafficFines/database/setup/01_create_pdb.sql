@@ -9,6 +9,9 @@
 -- PDB name : GroupName_StudentID_FirstName_ProjectName_DB, here
 --            wed_29693_honore_traffic_db (30 characters or fewer)
 -- ============================================================================
+-- The password is typed when the script runs; it is not stored in GitHub.
+SET VERIFY OFF
+ACCEPT pdbadmin_password CHAR PROMPT 'Password for pdbadmin: ' HIDE
 SET ECHO ON
 SET VERIFY OFF
 SET SERVEROUTPUT ON SIZE UNLIMITED
@@ -51,7 +54,7 @@ BEGIN
   v_new_dir  := REGEXP_REPLACE(v_seed_dir, 'pdbseed', v_pdb, 1, 0, 'i');  -- folder of the new PDB
 
   v_sql := 'CREATE PLUGGABLE DATABASE ' || v_pdb
-        || ' ADMIN USER pdbadmin IDENTIFIED BY "Pdb#Admin29693"';
+        || ' ADMIN USER pdbadmin IDENTIFIED BY "&&pdbadmin_password"';
   IF v_new_dir <> v_seed_dir THEN
     v_sql := v_sql || ' FILE_NAME_CONVERT = (''' || v_seed_dir || ''', ''' || v_new_dir || ''')';
   ELSIF v_omf IS NULL THEN
@@ -81,7 +84,7 @@ SELECT con_name, state FROM dba_pdb_saved_states WHERE con_name = UPPER('&pdb_na
 -- If the CREATE statement fails because Oracle cannot find the seed folder, run this
 -- by hand with your own paths (find them with: SELECT name FROM v$datafile WHERE con_id = 2;):
 --   CREATE PLUGGABLE DATABASE wed_29693_honore_traffic_db
---     ADMIN USER pdbadmin IDENTIFIED BY "Pdb#Admin29693"
+--     ADMIN USER pdbadmin IDENTIFIED BY "<your_password>"
 --     FILE_NAME_CONVERT = ('<seed folder>\pdbseed\', '<seed folder>\wed_29693_honore_traffic_db\');
 -- To start again from nothing (only on your own PDB):
 --   ALTER PLUGGABLE DATABASE wed_29693_honore_traffic_db CLOSE IMMEDIATE;

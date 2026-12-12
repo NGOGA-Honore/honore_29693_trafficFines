@@ -1,0 +1,153 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Session altered.
+
+
+DAY_CHECKED      RESULT
+---------------- --------------------------------------------------------------------------------------------------------------
+2026-12-09 WED   it is a weekday (Wednesday 2026-12-09)
+2026-12-12 SAT   ALLOWED
+2026-12-13 SUN   ALLOWED
+2026-12-25 FRI   it is a weekday (Friday 2026-12-25)
+2026-12-26 SAT   it is a public holiday (Boxing Day, Saturday 2026-12-26)
+2027-01-02 SAT   it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01-02)
+2027-01-03 SUN   ALLOWED
+
+7 rows selected.
+
+
+REAL_TODAY              RESULT
+----------------------- --------------------------------------------------------------------------------------------------------------
+2026-12-09 WED          it is a weekday (Wednesday 2026-12-09)
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO payment (fine_id, channel_code, amount) VALUES (5, 'MOMO', 1000)
+            *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on PAYMENT is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_PAYMENT_COMPOUND", line 15
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_PAYMENT_COMPOUND'
+
+
+UPDATE fine SET status_code = status_code WHERE fine_id = 5
+       *
+ERROR at line 1:
+ORA-20100: DENIED: UPDATE on FINE is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_FINE_COMPOUND", line 14
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_FINE_COMPOUND'
+
+
+DELETE FROM stop WHERE stop_id = -1
+            *
+ERROR at line 1:
+ORA-20100: DENIED: DELETE on STOP is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_STOP_DML_RULE", line 2
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_STOP_DML_RULE'
+
+
+INSERT INTO driver (driver_state, license_state) VALUES ('MD', 'MD')
+            *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on DRIVER is not allowed because it is a weekday (Wednesday 2026-12-09). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_DRIVER_DML_RULE", line 2
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_DRIVER_DML_RULE'
+
+
+
+PL/SQL procedure successfully completed.
+
+
+1 row created.
+
+Saturday payment 1602 on fine 5 accepted, balance 24000
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO driver (driver_state, license_state) VALUES ('MD', 'MD')
+*
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on DRIVER is not allowed because it is a public holiday (Boxing Day, Saturday 2026-12-26). Changes are allowed only on Saturday or Sunday when it is not a public holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_DRIVER_DML_RULE", line 2
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_DRIVER_DML_RULE'
+
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO payment (fine_id, channel_code, amount) VALUES (5, 'MOMO', 1000)
+            *
+ERROR at line 1:
+ORA-20100: DENIED: INSERT on PAYMENT is not allowed because it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01-02). Changes are allowed only on Saturday or Sunday when it is not a public
+holiday.
+ORA-06512: at "HONORE_ADMIN.PRC_ENFORCE_DML_RULE", line 20
+ORA-06512: at "HONORE_ADMIN.TRG_PAYMENT_COMPOUND", line 15
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_PAYMENT_COMPOUND'
+
+
+
+PL/SQL procedure successfully completed.
+
+INSERT INTO payment (fine_id, channel_code, amount)
+            *
+ERROR at line 1:
+ORA-20009: DENIED: fine 509 would be overpaid (25001 paid, 25000 due).
+ORA-06512: at "HONORE_ADMIN.TRG_PAYMENT_COMPOUND", line 47
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_PAYMENT_COMPOUND'
+
+
+UPDATE fine SET amount = amount + 1 WHERE status_code = 'PAID' AND ROWNUM = 1
+       *
+ERROR at line 1:
+ORA-20008: DENIED: fine 505 is already paid; its amount cannot change.
+ORA-06512: at "HONORE_ADMIN.TRG_FINE_COMPOUND", line 22
+ORA-04088: error during execution of trigger 'HONORE_ADMIN.TRG_FINE_COMPOUND'
+
+
+
+Rollback complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+  AUDIT_ID CHANGED_AT          DB_USER        TABLE_NAME OPERATI RESULT  MESSAGE
+---------- ------------------- -------------- ---------- ------- ------- -----------------------------------------------------------------------------------------------
+         1 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         2 2026-12-09 10:38:57 HONORE_ADMIN   FINE       UPDATE  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         3 2026-12-09 10:38:57 HONORE_ADMIN   STOP       DELETE  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         4 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER     INSERT  DENIED  Denied: it is a weekday (Wednesday 2026-12-09) [test date 2026-12-09]
+         5 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER     INSERT  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+         6 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+         8 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    UPDATE  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+        10 2026-12-09 10:38:57 HONORE_ADMIN   FINE       UPDATE  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+        12 2026-12-09 10:38:57 HONORE_ADMIN   DRIVER     INSERT  DENIED  Denied: it is a public holiday (Boxing Day, Saturday 2026-12-26) [test date 2026-12-26]
+        13 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  DENIED  Denied: it is a public holiday (New Year (holiday by Presidential Order), Saturday 2027-01-02)
+                                                                         [test date 2027-01-02]
+
+        14 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+        15 2026-12-09 10:38:57 HONORE_ADMIN   PAYMENT    INSERT  DENIED  Denied: payments 25001 exceed fine total 25000
+        16 2026-12-09 10:38:57 HONORE_ADMIN   FINE       UPDATE  ALLOWED Allowed: weekend, not a holiday [test date 2026-12-12]
+
+13 rows selected.
+
+
+PDB_NAME                       DB_USER         RUN_AT
+------------------------------ --------------- --------------------
+WED_29693_HONORE_TRAFFIC_DB    HONORE_ADMIN    2026-12-09 10:38:57
+

@@ -1,0 +1,23 @@
+// NGOGA Honore | 29693 | wed | TrafficFineTrack | Phase VII data pipeline
+digraph pipeline {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=22, labelloc=t, nodesep=0.35, ranksep=0.45, pad=0.3,
+         label="TrafficFineTrack data pipeline: from raw data to final results\nNGOGA Honore | 29693 | group wed | PDB wed_29693_honore_traffic_db\n "];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, width=2.6, margin="0.18,0.12"];
+  edge  [color="#555555", penwidth=1.6, arrowsize=0.9];
+
+  s1 [fillcolor="#dbeafe", label=<<b>1. Data source</b> (Phase 0, II)<br/><br/>Montgomery County MD<br/>Traffic Violations<br/>OpenML dataset 42132, CC0<br/>first 5,152 rows, 43 columns<br/>data/raw/Traffic_violations_first5000.arff>];
+  s2 [fillcolor="#e0e7ff", label=<<b>2. Quality check and design</b> (II)<br/><br/>21 checks counted in dataset_card.md<br/>(16 duplicate tickets, 251 zero GPS,<br/>64 charges with several wordings)<br/>UNF to 1NF to 2NF to 3NF<br/>ERD + data dictionary: 12 tables>];
+  s3 [fillcolor="#ede9fe", label=<<b>3. Database</b> (III)<br/><br/>Oracle 21c XE<br/>PDB wed_29693_honore_traffic_db<br/>admin user honore_admin<br/>tablespaces traffic_data,<br/>traffic_idx, traffic_temp>];
+  s4 [fillcolor="#fce7f3", label=<<b>4. Cleaning and loading</b> (IV)<br/><br/>SQL*Loader to stg_traffic_raw (5,152)<br/>06_clean.sql: trim, dates, flags,<br/>remove 15 duplicates (5,137 left)<br/>load 12 tables: STOP 2,925,<br/>VIOLATION 5,137, FINE 1,787>];
+  s5 [fillcolor="#fee2e2", label=<<b>5. Business logic</b> (V)<br/><br/>5 procedures (prc_record_payment ...)<br/>5 functions (fn_fine_balance ...)<br/>package pkg_fine_service<br/>cursors, exceptions<br/>5 window-function analyses<br/>48 of 48 tests PASS>];
+  s6 [fillcolor="#ffedd5", label=<<b>6. Rules, security, auditing</b> (VI)<br/><br/>weekday / holiday rule (HOLIDAYS)<br/>simple + compound triggers<br/>ALLOWED / DENIED rows in AUDIT_LOG<br/>role traffic_clerk_role,<br/>user honore_clerk, bind variables>];
+  s7 [fillcolor="#fef9c3", label=<<b>7. Innovation</b> (VII)<br/><br/>Streamlit app (Python, oracledb thin)<br/>reads vw_open_fines, vw_fine_details<br/>calls pkg_fine_service.pay_fine<br/>logs in as honore_clerk<br/>(triggers still apply)>];
+  s8 [fillcolor="#dcfce7", label=<<b>8. Final results</b> (VII)<br/><br/>dashboard: fines by status,<br/>money still to collect<br/>fine search and payment receipt<br/>clear DENIED messages<br/>audit log for the supervisor>];
+
+  s1 -> s2 -> s3 -> s4;
+  s4 -> s5 [constraint=false];
+  {rank=same; s1; s2; s3; s4;}
+  {rank=same; s5; s6; s7; s8;}
+  s4 -> s5 [style=invis];
+  s8 -> s7 -> s6 -> s5 [dir=back];
+}

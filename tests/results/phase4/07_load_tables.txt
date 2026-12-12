@@ -1,0 +1,145 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+7 rows created.
+
+
+260 rows created.
+
+
+Table created.
+
+
+2759 rows created.
+
+
+2759 rows created.
+
+
+Table altered.
+
+
+Table altered.
+
+
+2925 rows created.
+
+
+5137 rows created.
+
+
+1787 rows created.
+
+
+1595 rows created.
+
+
+1595 rows updated.
+
+
+1787 rows updated.
+
+
+1787 rows updated.
+
+
+Commit complete.
+
+
+Table dropped.
+
+
+TABLE_NAME          ROW_COUNT
+------------------ ----------
+AGENCY_UNIT                 7
+DRIVER                   2759
+VEHICLE                  2759
+STOP                     2925
+VIOLATION_TYPE            260
+VIOLATION                5137
+FINE_STATUS                 4
+PAYMENT_CHANNEL             4
+SYSTEM_PARAMETER            8
+FINE                     1787
+PAYMENT                  1595
+AUDIT_LOG                   0
+
+12 rows selected.
+
+
+STATUS_COD      FINES
+---------- ----------
+ISSUED            203
+OVERDUE           280
+PAID             1133
+PARTPAID          171
+
+
+SEVERITY      CHARGES
+---------- ----------
+MINOR             167
+MODERATE           52
+SERIOUS            41
+
+
+PL/SQL procedure successfully completed.
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER                                                                                                                          RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN                                                                                                                     2026-12-09 10:35:56
+
+

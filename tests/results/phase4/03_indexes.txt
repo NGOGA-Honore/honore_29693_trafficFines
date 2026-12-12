@@ -1,0 +1,84 @@
+
+CON_NAME
+------------------------------
+WED_29693_HONORE_TRAFFIC_DB
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+INDEX_NAME                   TABLE_NAME       UNIQUENESS INDEX_TYPE             TABLESPACE_N
+---------------------------- ---------------- ---------- ---------------------- ------------
+PK_AGENCY_UNIT               AGENCY_UNIT      UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_AGENCY_UNIT_AGENCY_UNIT   AGENCY_UNIT      UNIQUE     NORMAL                 TRAFFIC_IDX
+IDX_AUDIT_LOG_TABLE_TIME     AUDIT_LOG        NONUNIQUE  NORMAL                 TRAFFIC_IDX
+PK_AUDIT_LOG                 AUDIT_LOG        UNIQUE     NORMAL                 TRAFFIC_IDX
+PK_DRIVER                    DRIVER           UNIQUE     NORMAL                 TRAFFIC_IDX
+IDX_FINE_STATUS_DUE_DATE     FINE             NONUNIQUE  NORMAL                 TRAFFIC_IDX
+PK_FINE                      FINE             UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_FINE_VIOLATION_ID         FINE             UNIQUE     NORMAL                 TRAFFIC_IDX
+PK_FINE_STATUS               FINE_STATUS      UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_FINE_STATUS_STATUS_NAME   FINE_STATUS      UNIQUE     NORMAL                 TRAFFIC_IDX
+IDX_PAYMENT_CHANNEL_CODE     PAYMENT          NONUNIQUE  NORMAL                 TRAFFIC_IDX
+IDX_PAYMENT_FINE_ID          PAYMENT          NONUNIQUE  NORMAL                 TRAFFIC_IDX
+IDX_PAYMENT_PAYMENT_DATE     PAYMENT          NONUNIQUE  NORMAL                 TRAFFIC_IDX
+PK_PAYMENT                   PAYMENT          UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_PAYMENT_REFERENCE_NO      PAYMENT          UNIQUE     NORMAL                 TRAFFIC_IDX
+PK_PAYMENT_CHANNEL           PAYMENT_CHANNEL  UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_PAYMENT_CHANNEL_CHANNEL_N PAYMENT_CHANNEL  UNIQUE     NORMAL                 TRAFFIC_IDX
+AME
+
+IDX_STOP_STOP_DATE           STOP             NONUNIQUE  NORMAL                 TRAFFIC_IDX
+IDX_STOP_UNIT_ID             STOP             NONUNIQUE  NORMAL                 TRAFFIC_IDX
+IDX_STOP_VEHICLE_ID          STOP             NONUNIQUE  NORMAL                 TRAFFIC_IDX
+PK_STOP                      STOP             UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_STOP_SOURCE_SEQ_ID        STOP             UNIQUE     NORMAL                 TRAFFIC_IDX
+PK_SYSTEM_PARAMETER          SYSTEM_PARAMETER UNIQUE     NORMAL                 TRAFFIC_IDX
+IDX_VEHICLE_DRIVER_ID        VEHICLE          NONUNIQUE  NORMAL                 TRAFFIC_IDX
+IDX_VEHICLE_UPPER_MAKE       VEHICLE          NONUNIQUE  FUNCTION-BASED NORMAL  TRAFFIC_IDX
+PK_VEHICLE                   VEHICLE          UNIQUE     NORMAL                 TRAFFIC_IDX
+IDX_VIOLATION_CHARGE_CODE    VIOLATION        NONUNIQUE  NORMAL                 TRAFFIC_IDX
+PK_VIOLATION                 VIOLATION        UNIQUE     NORMAL                 TRAFFIC_IDX
+UQ_VIOLATION_STOP_CHARGE     VIOLATION        UNIQUE     NORMAL                 TRAFFIC_IDX
+PK_VIOLATION_TYPE            VIOLATION_TYPE   UNIQUE     NORMAL                 TRAFFIC_IDX
+
+30 rows selected.
+
+
+PDB_NAME
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DB_USER                                                                                                                          RUN_AT
+-------------------------------------------------------------------------------------------------------------------------------- -------------------
+WED_29693_HONORE_TRAFFIC_DB
+HONORE_ADMIN                                                                                                                     2026-12-09 10:35:39
+
+

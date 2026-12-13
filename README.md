@@ -109,6 +109,10 @@ Details, how to connect and screenshots: [innovation/README.md](innovation/READM
 
 ![Data pipeline](docs/pipeline/data_pipeline.png)
 
+- **Diagram link (opens in draw.io, editable at any time):** [open and edit the data pipeline](https://app.diagrams.net/?title=data_pipeline.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fpipeline%2Fdata_pipeline.drawio)
+- **View-only link:** [view the data pipeline](https://viewer.diagrams.net/?highlight=0000ff&edit=_blank&layers=1&nav=1&title=data_pipeline.drawio#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FNGOGA-Honore%2Fhonore_29693_trafficFines%2Fmain%2Fdocs%2Fpipeline%2Fdata_pipeline.drawio)
+- **Source file:** [docs/pipeline/data_pipeline.drawio](docs/pipeline/data_pipeline.drawio)
+
 1. **Source**: OpenML 42132 (CC0), first 5,152 rows in `data/raw/`.
 2. **Quality and design**: 21 checks counted in the dataset card; UNF to 3NF; ERD and data dictionary.
 3. **Database**: PDB `wed_29693_honore_traffic_db`, user `honore_admin`, tablespaces `traffic_data`, `traffic_idx`, `traffic_temp`.
